@@ -357,12 +357,12 @@
 
   /* Botões: pílula amarela (principal) e bloco preto com canto de 12px (secundário) */
   .btn { font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: -.01em; }
-  .btn.dark { background: #000; color: #fff; border-radius: 12px; }
-  .btn.dark:hover { background: #222; }
+  .btn.dark { background: #1e2023; color: #fff; border-radius: 12px; }
+  .btn.dark:hover { background: #33363b; }
   .btn.yellow, nav.top .btn.dark { background: var(--yellow); color: #000; border-radius: 9999px; }
   .btn.yellow:hover, nav.top .btn.dark:hover { background: #e84d14; }
   .btn.soft { background: #f3f3f3; border-radius: 12px; }
-  .on-dark .btn.soft { background: #1a1a1a; }
+  .on-dark .btn.soft { background: #2c2f34; }
 
   /* Navegação: menu em pílula no centro, cor muda conforme o fundo */
   nav.top { background: rgba(255,255,255,.88); backdrop-filter: blur(16px); height: 72px; transition: background-color .3s; }
@@ -371,7 +371,7 @@
   nav.top .menu a { font: 500 14px/18px var(--sans); color: #444; padding: 9px 16px; }
   nav.top .menu a:hover { background: #fff; }
   nav.top.on-black .brand { color: #fff; }
-  nav.top.on-black .menu { background: #1a1a1a; }
+  nav.top.on-black .menu { background: #2c2f34; }
   nav.top.on-black .menu a { color: #979797; } nav.top.on-black .menu a:hover { background: #262626; color: #fff; }
   nav.top .btn.dark { height: 40px; border-radius: 12px; font-size: 14px; padding-inline: 18px; }
 
@@ -394,7 +394,7 @@
   .tile.gray { background: #f3f3f3; }
   .kpi .n { font-size: 60px; line-height: .9; letter-spacing: -.03em; }
   /* Cartões das áreas */
-  [data-card="region"] .tile { background: #0b0b0b; color: #fff; box-shadow: 0 0 0 .8px var(--line-d), 0 20px 40px -10px rgba(0,0,0,.6); }
+  [data-card="region"] .tile { background: #25282c; color: #fff; box-shadow: 0 0 0 .8px var(--line-d), 0 20px 40px -10px rgba(0,0,0,.6); }
   [data-card="region"] .tile h5 { color: var(--yellow); }
   .code { font-family: var(--mono); color: #cdcdcd; }
   .code .k { color: var(--yellow); } .code .s { color: var(--green); } .code .t { color: #fff; } .code .c { color: #8a8a8a; }
@@ -443,18 +443,18 @@
   .story .crumb { color: rgba(0,0,0,.55); }
   .story .logos { border-top-color: rgba(0,0,0,.15); }
   .story .logos span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: rgba(0,0,0,.45); font-weight: 400; }
-  .story .logos span.on { font-size: 12px; letter-spacing: .04em; color: #000; border-color: #000; }
+  .story .logos span.on { font-size: 12px; letter-spacing: .04em; color: #000; border-color: #1e2023; }
   .photo { border-radius: 32px; }
 
   /* Seção preta: item ativo em verde neon */
   .night { background: #1e2023; }
   .night .head h2 { color: #fff; }
   .night .head p { color: #cdcdcd; font-weight: 500; }
-  .night .tabs button { border-color: #1f1f1f; }
+  .night .tabs button { border-color: #30343a; }
   .night .tabs button b { color: #8a8a8a; font-size: 40px; }
   .night .tabs button[aria-selected="true"] b { color: var(--green); }
   .night .tabs button i { background: var(--green); }
-  .diagram { background: #0b0b0b; border-radius: 16px; box-shadow: inset 0 0 0 .8px var(--line-d); }
+  .diagram { background: #25282c; border-radius: 16px; box-shadow: inset 0 0 0 .8px var(--line-d); }
   .diagram::after { background: radial-gradient(closest-side, rgba(255,90,31,.16), transparent); }
   .pulse-dot { fill: var(--green); filter: drop-shadow(0 0 4px var(--green)); }
   .src span, .outs span { font-size: 11px; }
@@ -484,7 +484,7 @@
   footer h6 { color: #fff; font-size: 12px; font-weight: 400; }
   footer li a { color: #979797; font-weight: 500; }
   footer li a:hover { color: var(--yellow); }
-  footer .bottom { border-top-color: #1f1f1f; color: #979797; font-size: 12px; }
+  footer .bottom { border-top-color: #30343a; color: #979797; font-size: 12px; }
   .credit { background: #1e2023; color: #555; font-family: var(--mono); text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
 
   @media (max-width: 900px) {
@@ -546,7 +546,7 @@
 
 <style id="foto-painel">
   /* Mini painel no lugar da foto: o juro real se desenha quando a seção aparece */
-  .photo.painel-vivo { filter: none; background: #0b0b0b; color: #fff; padding: 30px 32px 26px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .photo.painel-vivo { filter: none; background: #25282c; color: #fff; padding: 30px 32px 26px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
   .photo.me.painel-vivo::after { content: none; }
   .pv-topo, .pv-pe, .pv-kpis span { font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #8a8a8a; }
   .pv-topo { display: flex; justify-content: space-between; align-items: center; }
@@ -561,7 +561,7 @@
   #pv-a { opacity: 0; transition: opacity 1s ease .9s; }
   .painel-vivo.in #pv-l { transition: stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .2s; stroke-dashoffset: 0; }
   .painel-vivo.in #pv-a { opacity: 1; }
-  .pv-ponto { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ff5a1f; border: 2px solid #0b0b0b; opacity: 0; transform: scale(.4); transition: opacity .3s ease 1.9s, transform .4s cubic-bezier(.22,1,.36,1) 1.9s; }
+  .pv-ponto { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ff5a1f; border: 2px solid #25282c; opacity: 0; transform: scale(.4); transition: opacity .3s ease 1.9s, transform .4s cubic-bezier(.22,1,.36,1) 1.9s; }
   .painel-vivo.in .pv-ponto { opacity: 1; transform: none; }
   .pv-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
   .pv-kpis div { display: grid; gap: 7px; } .pv-kpis b { font: 600 20px/1 var(--sans); letter-spacing: -.02em; }
@@ -619,7 +619,7 @@
   .topo-app.on-black .nav-link:hover, .topo-app.on-black .menu-wrap:hover > .nav-link, .topo-app.on-black .nav-link.ativo, .topo-app.on-black .periodo-nav:hover { color: #fff; }
   .topo-app.on-black .nav-link.ativo .ic { color: #ff5a1f; }
   .topo-app.on-black .ic-btn { color: #bdbdbd; }
-  .topo-app.on-black .ic-btn:hover { background: #1a1a1a; color: #fff; }
+  .topo-app.on-black .ic-btn:hover { background: #2c2f34; color: #fff; }
 
   /* Nas outras páginas (blog): barra preta presa no topo, sem trocar de cor */
   .topo-app.fixo { position: sticky; top: 0; background: #1e2023; }
@@ -660,12 +660,12 @@
   .topo-app { inset: 12px 0 auto; margin: 0 auto; width: calc(100% - 32px); max-width: 1280px; border-radius: 20px;
     background: rgba(255,255,255,.64); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid rgba(255,255,255,.6); box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.06); }
-  .topo-app.on-black { background: rgba(12,12,12,.36); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  .topo-app.on-black { background: rgba(30,32,35,.42); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
     border-color: rgba(255,255,255,.14); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
   /* Páginas internas (blog, currículo): a cápsula também flutua; o conteúdo desce para não ficar embaixo dela,
      e o topo preto do blog passa por trás. Claro ou escuro conforme o fundo atrás (script do menu_b). */
   .topo-app.fixo { position: fixed; top: 12px; margin: 0 auto; background: rgba(255,255,255,.64); }
-  .topo-app.fixo.on-black { background: rgba(12,12,12,.36); }
+  .topo-app.fixo.on-black { background: rgba(30,32,35,.42); }
   .topo-app.fixo:not(.on-black) .marca .brand { color: #000; }
   body:has(> .topo-app.fixo) { padding-top: 100px; }
   .topo-app.fixo ~ header.hero { margin-top: -100px; padding-top: 156px; }
@@ -859,7 +859,7 @@
 <span class="c">// front-end</span>
 &lt;<span class="t">Grafico</span> dados={<span class="s">juroReal</span>} /&gt;</div></div></div>
     <div class="floaty" data-card="regs" style="right:-60px;top:360px;width:290px"><div class="tile pink bob" style="animation-delay:-3s">
-      <h5>Design</h5><div class="swatches"><i style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff5a1f"></i><i style="background:#4686ac"></i><i style="background:#e5e5e5"></i><i style="background:#8a8a8a"></i></div>
+      <h5>Design</h5><div class="swatches"><i style="background:#1e2023"></i><i style="background:#fff"></i><i style="background:#ff5a1f"></i><i style="background:#4686ac"></i><i style="background:#e5e5e5"></i><i style="background:#8a8a8a"></i></div>
       <div class="aa"><b>Aa</b><span>Aa</span></div></div></div>
     <div class="floaty" data-card="activation" style="left:110px;top:640px;width:294px"><div class="tile gray bob" style="animation-delay:-2s">
       <h5>Dados</h5><svg viewBox="0 0 260 70" width="100%" height="70" aria-hidden="true"><path d="M2 60 L40 52 L80 56 L120 34 L160 38 L200 18 L258 8" fill="none" stroke="#4686ac" stroke-width="1.6"/><circle cx="258" cy="8" r="3" fill="#4686ac"/><path d="M80 0V70M160 0V70" stroke="#ececef"/></svg>
@@ -1340,7 +1340,7 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
     html body .band .tabs button b { font-size: 18px; line-height: 1; }
     html body .band .tabs button span, html body .band .tabs button i { display: none; }
     html body .band .tabs button b { color: #6a6a6a; }
-    html body .band .tabs button[aria-selected="true"] { background: #000; border-color: #000; }
+    html body .band .tabs button[aria-selected="true"] { background: #1e2023; border-color: #1e2023; }
     html body .band .tabs button[aria-selected="true"] b { color: #fff; }
     /* Espaços vazios grandes */
     html body .story { padding-bottom: 96px; }
@@ -1463,7 +1463,7 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
   .contato-form input, .contato-form textarea { font: 16px var(--sans); color: #000; background: #f3f3f3; border: 1px solid transparent; border-radius: 12px; padding: 12px 14px; width: 100%; box-sizing: border-box; }
   .contato-form input::placeholder, .contato-form textarea::placeholder { color: #6b6b6b; }
   .contato-form textarea { resize: vertical; min-height: 110px; }
-  .contato-form input:focus, .contato-form textarea:focus { outline: none; border-color: #000; background: #fff; }
+  .contato-form input:focus, .contato-form textarea:focus { outline: none; border-color: #1e2023; background: #fff; }
   .contato-form [aria-invalid="true"] { border-color: #c4210b; }
   .cf-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .cf-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

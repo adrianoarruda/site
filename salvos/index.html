@@ -31,13 +31,13 @@
   .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
   .cond { font-family: var(--cond); font-stretch: 68%; font-weight: 700; text-transform: uppercase; }
 
-  nav.top { height: 72px; background: #000; }
+  nav.top { height: 72px; background: #1e2023; }
   nav.top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { color: #fff; text-decoration: none; font-size: 26px; letter-spacing: -.02em; }
   .voltar { color: #979797; font-size: 14px; text-decoration: none; }
   .voltar:hover { color: #fff; }
 
-  header.hero { background: #000; color: #fff; padding: 56px 0 96px; }
+  header.hero { background: #1e2023; color: #fff; padding: 56px 0 96px; }
   .crumb { font-size: 12px; color: #979797; }
   .crumb::before { content: "— "; }
   h1 { margin: 16px 0 0; font-size: clamp(64px, 11vw, 132px); line-height: .92; letter-spacing: -.04em; }
@@ -49,18 +49,18 @@
   .btn { font: 500 15px var(--sans); letter-spacing: -.01em; border: 0; cursor: pointer; height: 44px; padding-inline: 20px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
   .btn.green { background: var(--green); color: #000; border-radius: 9999px; }
   .btn.green:hover { background: var(--green-h); }
-  .btn.dark { background: #000; color: #fff; border-radius: 12px; }
-  .btn.dark:hover { background: #222; }
+  .btn.dark { background: #1e2023; color: #fff; border-radius: 12px; }
+  .btn.dark:hover { background: #33363b; }
   .btn.soft { background: var(--card); color: #000; border-radius: 12px; }
   .btn.soft:hover { background: #e9e9e9; }
   .btn:disabled { opacity: .5; cursor: wait; }
 
   input, textarea { font: 16px var(--sans); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: 12px; padding: 11px 14px; width: 100%; }
-  input:focus, textarea:focus { outline: none; border-color: #000; background: #fff; }
+  input:focus, textarea:focus { outline: none; border-color: #1e2023; background: #fff; }
   textarea { resize: vertical; min-height: 84px; }
   label.f { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
   label.f span { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
-  :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #1e2023; outline-offset: 2px; }
 
   /* Portão da senha */
   .gate { max-width: 420px; display: grid; gap: 14px; }
@@ -78,16 +78,16 @@
   .bar .sair { background: none; border: 0; color: var(--slate); font: 14px var(--sans); cursor: pointer; text-decoration: underline; }
 
   /* Formulário de inclusão */
-  .novo { background: #000; color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 40px; display: grid; gap: 16px; }
+  .novo { background: #1e2023; color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 40px; display: grid; gap: 16px; }
   .novo[hidden] { display: none; }
   .novo h3 { margin: 0; font-size: 36px; line-height: .9; letter-spacing: -.03em; }
   .novo .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .novo .full { grid-column: 1 / -1; }
   .novo label.f { color: #979797; }
-  .novo input, .novo textarea { background: #1a1a1a; color: #fff; }
-  .novo input:focus, .novo textarea:focus { border-color: var(--green); background: #111; }
+  .novo input, .novo textarea { background: #2c2f34; color: #fff; }
+  .novo input:focus, .novo textarea:focus { border-color: var(--green); background: #282b2f; }
   .novo .acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .novo .btn.soft { background: #1a1a1a; color: #fff; }
+  .novo .btn.soft { background: #2c2f34; color: #fff; }
   .novo .btn.soft:hover { background: #262626; }
   .novo .erro { color: #ff8a73; }
   .novo .dica { font-size: 12px; color: #6f6f6f; }
@@ -148,7 +148,7 @@
   .wrap { max-width: 1440px; }
   /* Campos brancos com borda: no fundo cinza da Área privada, o cinza-claro antigo sumia */
   input, textarea { background: #fff; border-color: var(--line); }
-  input:focus, textarea:focus { background: #fff; border-color: #000; }
+  input:focus, textarea:focus { background: #fff; border-color: #1e2023; }
   .novo input, .novo textarea { border-color: transparent; }
   @media (max-width: 640px) { header.hero { padding: 22px 0 16px; } header.hero h1 { font-size: 36px; } main { border-radius: 0; margin-top: 0; padding-top: 8px; } }
   /* Página Salvos (07/11/2026): abas Links úteis, YouTube e Instagram */
@@ -190,7 +190,7 @@
   .vd .editor textarea { min-height: 64px; font-size: 14px; }
   .vd .editor div { display: flex; gap: 8px; }
   .vd .editor button { font: 500 13px var(--sans); border-radius: 8px; padding: 6px 12px; cursor: pointer; border: 1px solid var(--line); background: #fff; }
-  .vd .editor button.ok { background: #0b0b0b; color: #fff; border-color: #0b0b0b; }
+  .vd .editor button.ok { background: #25282c; color: #fff; border-color: #25282c; }
   .mais { display: block; width: 100%; background: #fafafa; border: 0; border-top: 1px solid var(--line); padding: 10px; font: 500 13px var(--sans); color: var(--soft); cursor: pointer; }
   .mais:hover { color: var(--ink); }
   details.desc { margin-top: 12px; font-size: 13px; color: var(--soft); }

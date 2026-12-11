@@ -66,9 +66,9 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .esqueleto { display: grid; border-top: 1px solid var(--line); }
   .esqueleto i { display: block; height: 118px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #f3f3f3 0 140px, transparent 140px 164px, #f3f3f3 164px 70%, transparent 70%) 0 28px / 100% 40px no-repeat; animation: esq 1.4s ease-in-out infinite; }
-  .esq-linha { display: block; height: .8em; width: min(9ch, 80%); border-radius: 12px; background: #1a1a1a; margin-bottom: .14em; animation: esq 1.4s ease-in-out infinite; }
+  .esq-linha { display: block; height: .8em; width: min(9ch, 80%); border-radius: 12px; background: #2c2f34; margin-bottom: .14em; animation: esq 1.4s ease-in-out infinite; }
   .esq-linha.curta { width: min(6ch, 60%); }
-  .esq-linha.fina { height: 1.2em; width: min(48ch, 90%); border-radius: 8px; background: #1f1f1f; }
+  .esq-linha.fina { height: 1.2em; width: min(48ch, 90%); border-radius: 8px; background: #30343a; }
   /* Painel ainda sem dados: mesmo tamanho do painel pronto (título, cartões, gráfico), para a página não pular */
   .painel:empty, .painel:has(> .painel-esq) { min-height: 560px; }
   .painel-esq { display: grid; gap: 20px; grid-template-rows: 40px 92px 1fr; height: 100%; min-height: 510px; }
@@ -81,7 +81,7 @@
   .an-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
   .an-card { background: var(--card); border-radius: 24px; padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; transition: background .2s; }
   .an-card:hover { background: #ececec; }
-  .an-card .an-tag { justify-self: start; font-size: 11px; background: #000; color: #fff; border-radius: 9999px; padding: 4px 12px; }
+  .an-card .an-tag { justify-self: start; font-size: 11px; background: #1e2023; color: #fff; border-radius: 9999px; padding: 4px 12px; }
   .an-card h2 { margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: .95; letter-spacing: -.03em; transition: color .2s; }
   .an-card:hover h2 { color: var(--orange); }
   .an-card p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.45; }
@@ -99,16 +99,16 @@
   .fonte span { font-size: 11px; color: var(--slate); }
   .fonte a { font-weight: 600; text-decoration: none; word-break: break-word; }
   .fonte a:hover { color: var(--orange); text-decoration: underline; }
-  .fonte.pratica { text-decoration: none; color: inherit; background: #000; transition: background .2s; }
+  .fonte.pratica { text-decoration: none; color: inherit; background: #1e2023; transition: background .2s; }
   .fonte.pratica span { color: #979797; }
   .fonte.pratica b { color: #fff; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
-  .fonte.pratica:hover { background: #1a1a1a; }
+  .fonte.pratica:hover { background: #2c2f34; }
   .fonte.pratica:hover b { color: var(--orange); }
   .todos { display: inline-flex; margin-top: 36px; background: var(--orange); color: #000; border-radius: 9999px; height: 44px; align-items: center; padding-inline: 20px; text-decoration: none; font-weight: 500; }
   .todos:hover { background: var(--orange-h); }
 
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--slate); font-size: 12px; }
-  :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #1e2023; outline-offset: 2px; }
 
   @media (max-width: 720px) {
     .wrap { padding-inline: 16px; }
@@ -120,10 +120,10 @@
   }
   /* Código dentro do post, com botão de copiar */
   article.post code { font-family: var(--mono); font-size: .88em; background: var(--card); border-radius: 6px; padding: 1px 6px; }
-  .codigo { margin: 0 0 24px; background: #0b0b0b; border-radius: 16px; overflow: hidden; }
-  .codigo .ch { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #222; }
-  .codigo .ch span { font-size: 11px; color: #8a8a8a; }
-  .codigo .copiar { font: 500 13px var(--sans); background: #1f1f1f; color: #fff; border: 0; border-radius: 9999px; height: 30px; padding-inline: 14px; cursor: pointer; }
+  .codigo { margin: 0 0 24px; background: #1e2023; border-radius: 16px; overflow: hidden; }
+  .codigo .ch { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #33363b; }
+  .codigo .ch span { font-size: 11px; color: #9c9c9c; }
+  .codigo .copiar { font: 500 13px var(--sans); background: #30343a; color: #fff; border: 0; border-radius: 9999px; height: 30px; padding-inline: 14px; cursor: pointer; }
   .codigo .copiar:hover { background: var(--orange); color: #000; }
   .codigo pre { margin: 0; padding: 16px 18px; overflow-x: auto; }
   .codigo pre code { background: none; padding: 0; color: #e6e6e6; font-size: 13.5px; line-height: 1.6; white-space: pre; }
@@ -132,7 +132,7 @@
   .temas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .temas button { font: 500 14px var(--sans); background: var(--card); color: #000; border: 0; border-radius: 9999px; height: 36px; padding-inline: 16px; cursor: pointer; }
   .temas button:hover { background: #e9e9e9; }
-  .temas button[aria-pressed="true"] { background: #000; color: #fff; }
+  .temas button[aria-pressed="true"] { background: #1e2023; color: #fff; }
 
   /* Dashboard dentro do post (análises) */
   .painel { margin: 8px 0 32px; border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 20px; background: #fff; }
@@ -158,7 +158,7 @@
   .grafico .eixo { font: 400 11px var(--mono); fill: var(--slate); }
   .legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--soft); }
   .legenda i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-  .tip { position: absolute; pointer-events: none; background: #000; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 150px; transform: translate(-50%, -100%); white-space: nowrap; }
+  .tip { position: absolute; pointer-events: none; background: #1e2023; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 150px; transform: translate(-50%, -100%); white-space: nowrap; }
   .tip b { font-family: var(--mono); font-weight: 400; font-size: 11px; color: #b5b5b5; display: block; text-transform: uppercase; letter-spacing: .04em; }
   .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
   .painel .rodape { font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -184,7 +184,7 @@
   .com-form { display: grid; gap: 10px; background: var(--card); border-radius: 20px; padding: 20px; }
   .com-form input, .com-form textarea { font: 16px var(--sans); color: var(--ink); background: #fff; border: 1px solid transparent; border-radius: 12px; padding: 11px 14px; width: 100%; box-sizing: border-box; }
   .com-form textarea { min-height: 110px; resize: vertical; }
-  .com-form input:focus, .com-form textarea:focus { outline: none; border-color: #000; }
+  .com-form input:focus, .com-form textarea:focus { outline: none; border-color: #1e2023; }
   .com-form .linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .com-form button { font: 500 15px var(--sans); border: 0; cursor: pointer; height: 44px; padding-inline: 20px; background: var(--orange); color: #000; border-radius: 9999px; }
   .com-form button:hover { background: var(--orange-h); }
@@ -244,7 +244,7 @@
   .topo-app.on-black .nav-link:hover, .topo-app.on-black .menu-wrap:hover > .nav-link, .topo-app.on-black .nav-link.ativo, .topo-app.on-black .periodo-nav:hover { color: #fff; }
   .topo-app.on-black .nav-link.ativo .ic { color: #ff5a1f; }
   .topo-app.on-black .ic-btn { color: #bdbdbd; }
-  .topo-app.on-black .ic-btn:hover { background: #1a1a1a; color: #fff; }
+  .topo-app.on-black .ic-btn:hover { background: #2c2f34; color: #fff; }
 
   /* Nas outras páginas (blog): barra preta presa no topo, sem trocar de cor */
   .topo-app.fixo { position: sticky; top: 0; background: #1e2023; }
@@ -285,12 +285,12 @@
   .topo-app { inset: 12px 0 auto; margin: 0 auto; width: calc(100% - 32px); max-width: 1280px; border-radius: 20px;
     background: rgba(255,255,255,.64); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid rgba(255,255,255,.6); box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.06); }
-  .topo-app.on-black { background: rgba(12,12,12,.36); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  .topo-app.on-black { background: rgba(30,32,35,.42); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
     border-color: rgba(255,255,255,.14); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
   /* Páginas internas (blog, currículo): a cápsula também flutua; o conteúdo desce para não ficar embaixo dela,
      e o topo preto do blog passa por trás. Claro ou escuro conforme o fundo atrás (script do menu_b). */
   .topo-app.fixo { position: fixed; top: 12px; margin: 0 auto; background: rgba(255,255,255,.64); }
-  .topo-app.fixo.on-black { background: rgba(12,12,12,.36); }
+  .topo-app.fixo.on-black { background: rgba(30,32,35,.42); }
   .topo-app.fixo:not(.on-black) .marca .brand { color: #000; }
   body:has(> .topo-app.fixo) { padding-top: 100px; }
   .topo-app.fixo ~ header.hero { margin-top: -100px; padding-top: 156px; }

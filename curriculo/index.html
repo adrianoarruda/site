@@ -51,11 +51,11 @@
   .baixar { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border: 0; border-radius: 9999px; background: var(--yellow); color: #000; font: 500 14px var(--sans); cursor: pointer; white-space: nowrap; }
   .baixar:hover { background: #e84d14; }
   .baixar svg { width: 17px; height: 17px; }
-  .baixar { text-decoration: none; } .baixar.ok { background: #000; color: #fff; } /* 10/12/2026: retorno visual ao clicar */
+  .baixar { text-decoration: none; } .baixar.ok { background: #1e2023; color: #fff; } /* 10/12/2026: retorno visual ao clicar */
 
   /* A folha (proporção de A4) */
   .folha { max-width: 1000px; margin: 0 auto 64px; background: var(--paper); display: grid; grid-template-columns: 330px 1fr; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); border-radius: 6px; overflow: hidden; }
-  .lado { background: #0b0b0b; color: #fff; padding: 40px 30px; display: grid; gap: 30px; align-content: start; }
+  .lado { background: #1e2023; color: #fff; padding: 40px 30px; display: grid; gap: 30px; align-content: start; }
   .principal { padding: 40px 44px; display: grid; gap: 26px; align-content: start; }
 
   .mono-a { width: 120px; height: 120px; border-radius: 28px; background: var(--yellow); color: #000; display: grid; place-items: center; font: 800 64px/1 var(--sans); margin: 0 auto 4px; }
@@ -74,11 +74,11 @@
   .item-lado small { display: block; font: 400 11px/1.6 var(--mono); color: #8a8a8a; letter-spacing: .04em; }
 
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .tags span { font-size: 12px; padding: 4px 9px; border-radius: 9999px; background: #1f1f1f; color: #e5e5e5; }
+  .tags span { font-size: 12px; padding: 4px 9px; border-radius: 9999px; background: #30343a; color: #e5e5e5; }
   .tags-titulo { font: 400 11px/1 var(--mono); color: #8a8a8a; letter-spacing: .05em; text-transform: uppercase; margin: 4px 0 8px; }
 
   .nome { margin: 0; font-size: 56px; line-height: .9; letter-spacing: -.02em; }
-  .cargo { margin: 10px 0 0; font-size: 17px; font-weight: 500; color: #d42a12; } /* laranja do site um tom mais escuro para texto (5:1, era 3,6:1) */
+  .cargo { margin: 10px 0 0; font-size: 17px; font-weight: 500; color: #cc4414; } /* laranja do site um tom mais escuro para texto (5:1, era 3,6:1) */
   .contato { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13.5px; color: var(--soft); }
   .contato a, .contato span { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
   .contato a:hover { color: #000; text-decoration: underline; }
@@ -180,7 +180,7 @@
   .topo-app.on-black .nav-link:hover, .topo-app.on-black .menu-wrap:hover > .nav-link, .topo-app.on-black .nav-link.ativo, .topo-app.on-black .periodo-nav:hover { color: #fff; }
   .topo-app.on-black .nav-link.ativo .ic { color: #ff5a1f; }
   .topo-app.on-black .ic-btn { color: #bdbdbd; }
-  .topo-app.on-black .ic-btn:hover { background: #1a1a1a; color: #fff; }
+  .topo-app.on-black .ic-btn:hover { background: #2c2f34; color: #fff; }
 
   /* Nas outras páginas (blog): barra preta presa no topo, sem trocar de cor */
   .topo-app.fixo { position: sticky; top: 0; background: #1e2023; }
@@ -221,12 +221,12 @@
   .topo-app { inset: 12px 0 auto; margin: 0 auto; width: calc(100% - 32px); max-width: 1280px; border-radius: 20px;
     background: rgba(255,255,255,.64); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid rgba(255,255,255,.6); box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.06); }
-  .topo-app.on-black { background: rgba(12,12,12,.36); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  .topo-app.on-black { background: rgba(30,32,35,.42); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
     border-color: rgba(255,255,255,.14); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
   /* Páginas internas (blog, currículo): a cápsula também flutua; o conteúdo desce para não ficar embaixo dela,
      e o topo preto do blog passa por trás. Claro ou escuro conforme o fundo atrás (script do menu_b). */
   .topo-app.fixo { position: fixed; top: 12px; margin: 0 auto; background: rgba(255,255,255,.64); }
-  .topo-app.fixo.on-black { background: rgba(12,12,12,.36); }
+  .topo-app.fixo.on-black { background: rgba(30,32,35,.42); }
   .topo-app.fixo:not(.on-black) .marca .brand { color: #000; }
   body:has(> .topo-app.fixo) { padding-top: 100px; }
   .topo-app.fixo ~ header.hero { margin-top: -100px; padding-top: 156px; }
