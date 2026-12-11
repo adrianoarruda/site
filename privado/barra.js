@@ -17,7 +17,7 @@
 
   const css = document.createElement("style");
   css.textContent = `
-  .ab-top { display: block; margin: 0; --ab-ink: #0b0b0b; --ab-soft: #5c5c5c; --ab-slate: #8a8a8a; --ab-line: #e6e6e6; --ab-chip: #f1f1f0; --ab-acc: #ff3b1f; --ab-blue: #4686ac;
+  .ab-top { display: block; margin: 0; --ab-ink: #0b0b0b; --ab-soft: #5c5c5c; --ab-slate: #8a8a8a; --ab-line: #e6e6e6; --ab-chip: #f1f1f0; --ab-acc: #ff5a1f; --ab-blue: #4686ac;
     background: #fff; border-bottom: 1px solid var(--ab-line); position: sticky; top: 0; z-index: 1000; font: 15px/1.5 "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: var(--ab-ink); }
   .ab-top *, .ab-top *::before, .ab-top *::after { box-sizing: border-box; }
   .ab-top [hidden] { display: none !important; }

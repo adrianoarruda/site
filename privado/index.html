@@ -18,7 +18,7 @@
      com a identidade do site: preto e branco, laranja como destaque. */
   :root {
     --ink: #0b0b0b; --slate: #8a8a8a; --soft: #5c5c5c; --line: #e6e6e6; --bg: #f5f5f4; --card: #fff; --chip: #f1f1f0;
-    --accent: #ff3b1f; --accent-h: #e5301a; --accent-soft: #fff0ed; --blue: #4686ac; --blue-soft: #eaf2f7;
+    --accent: #ff5a1f; --accent-h: #e84d14; --accent-soft: #fff0ed; --blue: #4686ac; --blue-soft: #eaf2f7;
     --green: #2f8f5b; --green-soft: #e8f5ee; --red: #d4321c; --amber: #b7791f; --amber-soft: #fdf3e2;
     --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
     --mono: "Geist Mono", ui-monospace, Consolas, monospace;
@@ -283,6 +283,12 @@
         <ul class="lista-itens" id="l-rec"><li class="vazio">Carregando…</li></ul>
       </section>
 
+      <!-- Mensagens do formulário "Vamos conversar?" da página principal (10/12/2026) -->
+      <section class="card c12" id="msg-card" hidden>
+        <div class="card-head"><h2>Mensagens do site <span class="sub mono" id="msg-n"></span></h2><span class="sub mono">formulário "Vamos conversar?" da página principal</span></div>
+        <div id="msg-lista"></div>
+      </section>
+
       <!-- Pedidos ao Claude (botão "Pedir" dos comandos) -->
       <section class="card c12" id="ped-card" hidden>
         <div class="card-head"><h2>Pedidos ao Claude</h2><span class="sub mono">feitos no próximo /meudia</span></div>
@@ -455,6 +461,26 @@ document.addEventListener("click", async e => {
   if (c) { await fetch("/api/pedidos?id=" + c.dataset.cancelar, { method: "DELETE" }); carregaPedidos(); }
 });
 
+// ---------- Mensagens do site (formulário de contato da home) ----------
+async function carregaMensagens() {
+  if (perfilAtual === "trabalho") return;
+  try {
+    const r = await fetch("/api/contato"); if (!r.ok) return;
+    const { contatos, novas } = await r.json();
+    $("msg-card").hidden = false;
+    $("msg-n").textContent = novas ? `· ${novas} nova${novas > 1 ? "s" : ""}` : "";
+    $("msg-lista").innerHTML = contatos.length ? contatos.map(c => `<div class="ped msg${c.lida ? " lida" : ""}">
+      <span class="tx"><b>${esc(c.nome)}</b> · ${esc(c.contato)}<br><span style="white-space:pre-wrap;font-family:var(--sans)">${esc(c.mensagem)}</span></span>
+      <span class="sit">${c.lida ? "lida" : "nova"}</span>
+      <span class="rs">${esc(c.quando)}${c.lida ? "" : ` · <button type="button" class="cancel" data-lida="${c.id}">marcar como lida</button>`}</span></div>`).join("")
+      : '<p class="vazio">Nenhuma mensagem ainda.</p>';
+  } catch (_) {}
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-lida]"); if (!b) return;
+  await fetch("/api/contato?id=" + b.dataset.lida, { method: "PATCH" }); carregaMensagens();
+});
+
 // ---------- Dados ----------
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -527,7 +553,7 @@ function mostra(perfil) {
   // Versão do trabalho: sem dinheiro
   $("k-pag-card").hidden = trab;
   if (trab) { const c = document.querySelector('a.card[href="/meudia/#compromissos"]'); c.classList.replace("c3", "c6"); }
-  carregaPaginas(); carregaResumo(); carregaNumeros(); carregaAtualizacoes(); carregaPedidos();
+  carregaPaginas(); carregaResumo(); carregaNumeros(); carregaAtualizacoes(); carregaPedidos(); carregaMensagens();
 }
 
 $("gate").addEventListener("submit", async e => {

@@ -16,8 +16,8 @@
 <style>
   /* Mesma identidade da v3: preto e branco, laranja de destaque e azul como cor alternativa */
   :root {
-    --ink: #000; --slate: #8a8a8a; --soft: #5c5c5c; --line: #e5e5e5; --card: #f3f3f3; --paper: #fff;
-    --orange: #ff3b1f; --orange-h: #e5301a; --blue: #4686ac;
+    --ink: #000; --slate: #6b6b6b; /* 10/12/2026: era #8a8a8a (3,5:1); agora 5,3:1 no branco e 4,8:1 no cinza */ --soft: #5c5c5c; --line: #e5e5e5; --card: #f3f3f3; --paper: #fff;
+    --orange: #ff5a1f; --orange-h: #e84d14; --blue: #4686ac;
     --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
     --mono: "Geist Mono", ui-monospace, Consolas, monospace;
     --cond: "Archivo", "Arial Narrow", sans-serif;
@@ -31,18 +31,18 @@
   .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
   .cond { font-family: var(--cond); font-stretch: 68%; font-weight: 700; text-transform: uppercase; }
 
-  nav.top { height: 72px; background: #000; }
+  nav.top { height: 72px; background: #1e2023; }
   nav.top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { color: #fff; text-decoration: none; font-size: 26px; letter-spacing: -.02em; }
   .voltar { color: #979797; font-size: 14px; text-decoration: none; }
   .voltar:hover { color: #fff; }
 
-  header.hero { background: #000; color: #fff; padding: 56px 0 104px; }
+  header.hero { background: #1e2023; color: #fff; padding: 56px 0 104px; }
   .crumb { font-size: 12px; color: #979797; }
   .crumb::before { content: "— "; }
   .crumb a { text-decoration: none; } .crumb a:hover { color: #fff; }
   h1 { margin: 16px 0 0; font-size: clamp(56px, 10vw, 120px); line-height: .92; letter-spacing: -.04em; }
-  h1 .dim { color: #5c5c5c; }
+  h1 .dim { color: #787878; }
   .hero p.sub { margin: 22px 0 0; max-width: 60ch; color: #cdcdcd; font-size: 18px; letter-spacing: -.02em; }
   .hero .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #979797; }
   .hero .meta .tema { color: var(--orange); }
@@ -56,8 +56,27 @@
   .item .quando { font-size: 12px; color: var(--slate); }
   .item h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: .95; letter-spacing: -.03em; transition: color .2s; }
   .item p { margin: 10px 0 0; color: var(--soft); max-width: 70ch; }
-  .item .tema { font-size: 11px; color: var(--blue); white-space: nowrap; }
+  .item .tema { font-size: 11px; color: #3b7499; white-space: nowrap; } /* azul do site um tom mais escuro para texto (contraste AA) */
   .vazio { color: var(--soft); }
+  /* 10/12/2026: tema sem post (aviso em vez de mostrar todos) e esqueleto de carregamento */
+  .vazio-tema { padding: 40px 0 8px; border-top: 1px solid var(--line); }
+  .vazio-tema p { margin: 0 0 6px; color: var(--soft); font-size: 18px; }
+  .vazio-tema p b { color: var(--ink); font-weight: 600; }
+  .vazio-tema .todos { border: 0; cursor: pointer; font: 500 16px var(--sans); margin-top: 20px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .esqueleto { display: grid; border-top: 1px solid var(--line); }
+  .esqueleto i { display: block; height: 118px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #f3f3f3 0 140px, transparent 140px 164px, #f3f3f3 164px 70%, transparent 70%) 0 28px / 100% 40px no-repeat; animation: esq 1.4s ease-in-out infinite; }
+  .esq-linha { display: block; height: .8em; width: min(9ch, 80%); border-radius: 12px; background: #1a1a1a; margin-bottom: .14em; animation: esq 1.4s ease-in-out infinite; }
+  .esq-linha.curta { width: min(6ch, 60%); }
+  .esq-linha.fina { height: 1.2em; width: min(48ch, 90%); border-radius: 8px; background: #1f1f1f; }
+  /* Painel ainda sem dados: mesmo tamanho do painel pronto (título, cartões, gráfico), para a página não pular */
+  .painel:empty, .painel:has(> .painel-esq) { min-height: 560px; }
+  .painel-esq { display: grid; gap: 20px; grid-template-rows: 40px 92px 1fr; height: 100%; min-height: 510px; }
+  .painel-esq i { display: block; background: var(--card); border-radius: 16px; animation: esq 1.4s ease-in-out infinite; }
+  .painel-esq i:first-child { width: 45%; border-radius: 10px; }
+  @media (max-width: 720px) { .painel:empty, .painel:has(> .painel-esq) { min-height: 620px; } .painel-esq { grid-template-rows: 40px 200px 1fr; } }
+  @keyframes esq { 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .esqueleto i, .esq-linha, .painel-esq i { animation: none; } }
   /* Vitrine de análises (/analises/, desde 06/11/2026) */
   .an-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
   .an-card { background: var(--card); border-radius: 24px; padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; transition: background .2s; }
@@ -184,13 +203,13 @@
   .uma .barra-1 { height: 72px; }
   .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
   .marca .brand { font-size: 24px; transition: color .3s; }
-  .marca-ic { width: 32px; height: 32px; border-radius: 9px; background: #ff3b1f; color: #000; display: grid; place-items: center; font: 800 18px/1 var(--sans); flex: none; }
+  .marca-ic { width: 32px; height: 32px; border-radius: 9px; background: #ff5a1f; color: #000; display: grid; place-items: center; font: 800 18px/1 var(--sans); flex: none; }
   .acoes-topo { display: flex; align-items: center; gap: 8px; }
   .ic-btn { width: 40px; height: 40px; border-radius: 12px; color: #444; display: grid; place-items: center; transition: background .2s, color .2s; }
   .ic-btn:hover { background: #f1f1f1; color: #000; }
   .ic-btn svg { width: 20px; height: 20px; }
-  .topo-app .btn.dark { display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; height: 40px; border-radius: 9999px; font-size: 14px; padding-inline: 18px; background: #ff3b1f; color: #000; }
-  .topo-app .btn.dark:hover { background: #e5301a; }
+  .topo-app .btn.dark { display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; height: 40px; border-radius: 9999px; font-size: 14px; padding-inline: 18px; background: #ff5a1f; color: #000; }
+  .topo-app .btn.dark:hover { background: #e84d14; }
 
   .barra-2 { height: 48px; display: flex; align-items: stretch; justify-content: space-between; gap: 12px; padding: 0 12px; }
   .uma .barra-2 { height: 100%; padding: 0; margin: 0 auto; }
@@ -200,12 +219,12 @@
   .nav-link { position: relative; border: 0; background: none; cursor: pointer; }
   .nav-link .ic, .periodo-nav .ic { width: 18px; height: 18px; color: #8a8a8a; transition: color .2s; }
   .nav-link .chev { width: 13px; height: 13px; margin-left: -2px; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-  .nav-link::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: #ff3b1f; transform: scaleX(0); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .nav-link::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: #ff5a1f; transform: scaleX(0); transition: transform .3s cubic-bezier(.22,1,.36,1); }
   .nav-link:hover, .menu-wrap:hover > .nav-link, .menu-wrap:focus-within > .nav-link, .periodo-nav:hover { color: #000; }
   .nav-link.ativo { color: #000; font-weight: 600; }
-  .nav-link.ativo .ic { color: #ff3b1f; }
+  .nav-link.ativo .ic { color: #ff5a1f; }
   .nav-link.ativo::after, .menu-wrap:hover > .nav-link::after { transform: scaleX(1); }
-  .nav-link:focus-visible, .ic-btn:focus-visible, .dd-item:focus-visible { outline: 2px solid #ff3b1f; outline-offset: -2px; border-radius: 8px; }
+  .nav-link:focus-visible, .ic-btn:focus-visible, .dd-item:focus-visible { outline: 2px solid #ff5a1f; outline-offset: -2px; border-radius: 8px; }
 
   /* Submenus abrem com o mouse ou com o foco do teclado, sem JavaScript */
   .menu-wrap { position: relative; }
@@ -223,12 +242,12 @@
   .topo-app.on-black .nav-link, .topo-app.on-black .periodo-nav { color: #979797; }
   .topo-app.on-black .nav-link .ic, .topo-app.on-black .periodo-nav .ic { color: #6f6f6f; }
   .topo-app.on-black .nav-link:hover, .topo-app.on-black .menu-wrap:hover > .nav-link, .topo-app.on-black .nav-link.ativo, .topo-app.on-black .periodo-nav:hover { color: #fff; }
-  .topo-app.on-black .nav-link.ativo .ic { color: #ff3b1f; }
+  .topo-app.on-black .nav-link.ativo .ic { color: #ff5a1f; }
   .topo-app.on-black .ic-btn { color: #bdbdbd; }
   .topo-app.on-black .ic-btn:hover { background: #1a1a1a; color: #fff; }
 
   /* Nas outras páginas (blog): barra preta presa no topo, sem trocar de cor */
-  .topo-app.fixo { position: sticky; top: 0; background: #000; }
+  .topo-app.fixo { position: sticky; top: 0; background: #1e2023; }
 
   /* A versão de duas barras é mais alta: o texto do topo desce o mesmo tanto */
   .duas ~ .hero .copy { inset: 140px 0 auto; }
@@ -254,7 +273,7 @@
     .topo-app.aberto .menu-movel { display: block; max-height: calc(100vh - 72px); overflow-y: auto; padding: 4px 16px 20px; border-top: 1px solid #efefef; background: #fff; }
     .mm-topo { display: grid; }
     .mm-topo a { font: 600 22px/1 var(--sans); color: #000; text-decoration: none; padding: 15px 0; border-bottom: 1px solid #efefef; }
-    .mm-topo a[aria-current="page"] { color: #ff3b1f; }
+    .mm-topo a[aria-current="page"] { color: #ff5a1f; }
     .mm-grupo { display: grid; padding-top: 16px; }
     .mm-grupo span { font: 500 11px/1 var(--mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: #8a8a8a; padding-bottom: 4px; }
     .mm-grupo a { font: 500 17px/1 var(--sans); color: #222; text-decoration: none; padding: 13px 0; border-bottom: 1px solid #f3f3f3; }
@@ -275,7 +294,7 @@
   .topo-app.fixo:not(.on-black) .marca .brand { color: #000; }
   body:has(> .topo-app.fixo) { padding-top: 100px; }
   .topo-app.fixo ~ header.hero { margin-top: -100px; padding-top: 156px; }
-  @media print { body:has(> .topo-app.fixo) { padding-top: 0; } }
+  @media print { body:has(> .topo-app.fixo) { padding-top: 0 !important; } } /* !important desde 10/12/2026: em A4 (largura < 900 px) a regra do celular vencia e o PDF ia para 2 páginas */
   @media (max-width: 900px) {
     .topo-app { top: 8px; width: calc(100% - 16px); border-radius: 16px; }
     .topo-app.fixo { top: 8px; }
@@ -284,11 +303,18 @@
     .topo-app.aberto { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: #e6e6e9; overflow: hidden; }
     .topo-app.aberto .menu-movel { max-height: calc(100vh - 96px); }
   }
+  /* 10/12/2026: submenu fechado à força (rolagem, clique fora, Esc) vence o :hover e o :focus-within */
+  .menu-wrap.fechado > .dropdown { opacity: 0 !important; visibility: hidden !important; transform: translateY(-6px) !important; transition: none !important; }
+  .menu-wrap.fechado .chev { transform: none !important; }
+  .menu-wrap.fechado > .nav-link:not(.ativo)::after { transform: scaleX(0); }
+  /* 10/12/2026: âncoras (#trajetoria, #como...) param abaixo do menu flutuante, sem cobrir o título */
+  section[id], .ancora { scroll-margin-top: 104px; }
+  @media (max-width: 900px) { section[id], .ancora { scroll-margin-top: 84px; } }
 </style>
 </head>
 <body>
 
-<header class="topo-app uma fixo on-black"><div class="barra-1"><a class="marca" href="/"><span class="marca-ic">A</span><span class="brand cond">Adriano Arruda</span></a><nav class="barra-2" aria-label="Navegação principal"><ul class="nav"><li><a class="nav-link" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>Início</a></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Sobre<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/#areas">Áreas<small>Design, desenvolvimento, dados e IA</small></a></li><li><a class="dd-item" href="/#trajetoria">Trajetória<small>21 anos, da Catho ao Bradesco</small></a></li><li><a class="dd-item" href="/#como">Como trabalho<small>Do dado bruto à decisão</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M4 15l4-5 4 3 6-8"/></svg>Análises<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos<small>Itaú, Bradesco, Santander e BB em 10 anos</small></a></li><li><a class="dd-item" href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil<small>Selic × IPCA, atualizado todo mês</small></a></li><li><a class="dd-item" href="/analises/">Todas as análises<small>Painéis com dados públicos, feitos em Python</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link ativo" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Blog<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/blog/">Todos os posts</a></li><li><a class="dd-item" href="/blog/?tema=Dados">Dados</a></li><li><a class="dd-item" href="/blog/?tema=IA">IA</a></li><li><a class="dd-item" href="/blog/?tema=Design">Design</a></li><li><a class="dd-item" href="/blog/?tema=Desenvolvimento">Desenvolvimento</a></li></ul></li><li><a class="nav-link" href="/curriculo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0M9 18.5h6"/></svg>Currículo</a></li></ul></nav><div class="acoes-topo"><a class="ic-btn" href="https://github.com/adrianoarruda" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a><a class="btn dark" href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn</a><button class="ic-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="var t=this.closest('.topo-app'),a=t.classList.toggle('aberto');this.setAttribute('aria-expanded',a)"><svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><nav class="menu-movel" aria-label="Menu do celular" onclick="if(event.target.closest('a')){var t=this.closest('.topo-app');t.classList.remove('aberto');t.querySelector('.menu-btn').setAttribute('aria-expanded',false)}"><div class="mm-topo"><a href="/">Início</a><a href="/blog/" aria-current="page">Blog</a><a href="/curriculo/">Currículo</a></div><div class="mm-grupo"><span>Sobre</span><a href="/#areas">Áreas</a><a href="/#trajetoria">Trajetória</a><a href="/#como">Como trabalho</a></div><div class="mm-grupo"><span>Análises</span><a href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos</a><a href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil</a><a href="/analises/">Todas as análises</a></div><div class="mm-grupo"><span>Contato</span><a href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/adrianoarruda" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header><script>/* Menu de vidro: escuro sobre fundo escuro, claro sobre fundo claro (06/11/2026) */
+<header class="topo-app uma fixo on-black"><div class="barra-1"><a class="marca" href="/"><span class="marca-ic">A</span><span class="brand cond">Adriano Arruda</span></a><nav class="barra-2" aria-label="Navegação principal"><ul class="nav"><li><a class="nav-link" href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>Início</a></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Sobre<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/#areas">Áreas<small>Design, desenvolvimento, dados e IA</small></a></li><li><a class="dd-item" href="/#trajetoria">Trajetória<small>21 anos, da Catho ao Bradesco</small></a></li><li><a class="dd-item" href="/#como">Como trabalho<small>Do dado bruto à decisão</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M4 15l4-5 4 3 6-8"/></svg>Análises<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos<small>Itaú, Bradesco, Santander e BB em 10 anos</small></a></li><li><a class="dd-item" href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil<small>Selic × IPCA, atualizado todo mês</small></a></li><li><a class="dd-item" href="/analises/">Todas as análises<small>Painéis com dados públicos, feitos em Python</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link ativo" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Blog<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/blog/">Todos os posts</a></li><li><a class="dd-item" href="/blog/?tema=Dados">Dados</a></li><li><a class="dd-item" href="/blog/?tema=Design">Design</a></li></ul></li><li><a class="nav-link" href="/curriculo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0M9 18.5h6"/></svg>Currículo</a></li></ul></nav><div class="acoes-topo"><a class="ic-btn" href="https://github.com/adrianoarruda" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a><a class="btn dark" href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn</a><button class="ic-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="var t=this.closest('.topo-app'),a=t.classList.toggle('aberto');this.setAttribute('aria-expanded',a)"><svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><nav class="menu-movel" aria-label="Menu do celular" onclick="if(event.target.closest('a')){var t=this.closest('.topo-app');t.classList.remove('aberto');t.querySelector('.menu-btn').setAttribute('aria-expanded',false)}"><div class="mm-topo"><a href="/">Início</a><a href="/blog/" aria-current="page">Blog</a><a href="/curriculo/">Currículo</a></div><div class="mm-grupo"><span>Sobre</span><a href="/#areas">Áreas</a><a href="/#trajetoria">Trajetória</a><a href="/#como">Como trabalho</a></div><div class="mm-grupo"><span>Análises</span><a href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos</a><a href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil</a><a href="/analises/">Todas as análises</a></div><div class="mm-grupo"><span>Contato</span><a href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/adrianoarruda" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header><script>/* Menu de vidro: escuro sobre fundo escuro, claro sobre fundo claro (06/11/2026) */
 (function () {
   var t = document.currentScript.previousElementSibling, pend = false;
   function escuro(el) {
@@ -307,74 +333,104 @@
   function pede() { if (!pend) { pend = true; requestAnimationFrame(atualiza); } }
   addEventListener("scroll", pede, { passive: true }); addEventListener("resize", pede);
   document.addEventListener("DOMContentLoaded", atualiza); addEventListener("load", atualiza);
+})();</script><script>/* Submenus fecham ao rolar, ao clicar fora e com Esc (10/12/2026) */
+(function () {
+  var t = document.querySelector(".topo-app"), aberto0 = null, y0 = scrollY, reFoco = false;
+  if (!t) return;
+  var wraps = [].slice.call(t.querySelectorAll(".menu-wrap"));
+  function fecha() {
+    wraps.forEach(function (w) { if (w.matches(":hover") || w.matches(":focus-within")) w.classList.add("fechado"); });
+    var a = document.activeElement;
+    if (a && t.contains(a) && a.closest(".menu-wrap")) a.blur();
+  }
+  function fechaCelular() {
+    if (!t.classList.contains("aberto")) return;
+    t.classList.remove("aberto");
+    var b = t.querySelector(".menu-btn"); if (b) b.setAttribute("aria-expanded", false);
+  }
+  wraps.forEach(function (w) {
+    var b = w.querySelector(".nav-link");
+    w.addEventListener("mouseenter", function () { if (!w.matches(":focus-within")) w.classList.remove("fechado"); });
+    w.addEventListener("mouseleave", function () { w.classList.remove("fechado"); });
+    b.addEventListener("pointerdown", function () { aberto0 = (w.matches(":focus-within") || w.matches(":hover")) && !w.classList.contains("fechado") ? w : null; });
+    b.addEventListener("click", function (e) {
+      if (aberto0 === w && e.pointerType !== "mouse") { w.classList.add("fechado"); b.blur(); }
+      else w.classList.remove("fechado");
+      aberto0 = null;
+    });
+  });
+  addEventListener("scroll", function () { if (Math.abs(scrollY - y0) > 8) { y0 = scrollY; fecha(); } }, { passive: true });
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target && e.target.closest ? e.target : null;
+    if (!el || !el.closest(".menu-wrap")) fecha();
+    if (!el || !t.contains(el)) fechaCelular();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var a = document.activeElement, w = a && t.contains(a) && a.closest(".menu-wrap");
+    fecha(); fechaCelular();
+    if (w) { w.classList.add("fechado"); reFoco = true; w.querySelector(".nav-link").focus({ preventScroll: true }); reFoco = false; }
+  });
+  t.addEventListener("focusin", function (e) {
+    var w = e.target.closest(".menu-wrap");
+    // foco que chega pelo teclado (Tab) reabre; o foco devolvido pelo Esc mantém fechado
+    wraps.forEach(function (x) { if (x !== w || !reFoco) x.classList.remove("fechado"); });
+  });
+  t.addEventListener("keydown", function (e) {
+    var w = e.target.closest && e.target.closest(".menu-wrap");
+    if (w && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) w.classList.remove("fechado");
+  });
 })();</script>
 
 <header class="hero">
   <div class="wrap">
-    <div class="crumb mono" id="crumb">Blog</div>
-    <h1 class="cond" id="titulo">O que estou<br><span class="dim">lendo</span></h1>
-    <p class="sub" id="sub">Dados, design, desenvolvimento e IA: o que chamou a minha atenção e o que eu acho disso.</p>
+    <div class="crumb mono" id="crumb">&nbsp;</div>
+    <h1 class="cond" id="titulo"><span class="esq-linha"></span><span class="esq-linha curta"></span></h1>
+    <p class="sub" id="sub"><span class="esq-linha fina"></span></p>
     <div class="meta mono" id="meta" hidden></div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <div id="conteudo"><p class="vazio">Carregando…</p></div>
+    <div id="conteudo"><!--C--><div class="esqueleto" aria-hidden="true"><i></i><i></i><i></i></div><p class="sr-only" role="status">Carregando…</p><!--/C--></div>
   </div>
 </main>
 
 <footer><div class="wrap mono" id="rodape">Adriano Arruda · blog</div></footer>
 
+<script src="/blog/texto.js"></script>
+<!--PRE-->
 <script>
+// Desde 10/12/2026 a página chega pronta do servidor (api/render.js): topo, lista/post, título e metadados.
+// Este script só liga o que é interativo (painel, filtro, comentários). Se a página for aberta sem o servidor
+// (window.__PRE__ ausente), ele busca tudo pela API como antes, mostrando o esqueleto enquanto isso.
 const API = "/api/posts";
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const { esc, num, MESES, mesTxt, TEMA_AN, urlDe } = BlogTexto;
 // Desde 06/11/2026, análise e blog têm endereços separados: /analises/ (painéis com dados públicos) e /blog/ (textos).
 // A mesma página serve os dois; o modo vem do endereço.
 const MODO = /^\/analises(\/|$)/.test(location.pathname) ? "analises" : "blog";
-const TEMA_AN = "Análises";
-const urlDe = p => (p.tema === TEMA_AN ? "/analises/" : "/blog/") + encodeURIComponent(p.slug);
+const PRE = window.__PRE__ || null;
 // No modo análises, o sublinhado do menu vai para "Análises" (a página é gerada com "Blog" ativo)
 if (MODO === "analises") {
   const an = document.querySelector('.barra-2 .dropdown a[href="/analises/"]');
   const linkAn = an && an.closest(".menu-wrap").querySelector(".nav-link");
   document.querySelectorAll(".barra-2 .nav-link.ativo").forEach(l => l.classList.remove("ativo"));
   if (linkAn) linkAn.classList.add("ativo");
-  document.addEventListener("DOMContentLoaded", () => { $("rodape").textContent = "Adriano Arruda · análises"; });
+  $("rodape").textContent = "Adriano Arruda · análises";
 }
 
-// Texto do post: parágrafos separados por linha em branco; "## " vira subtítulo, "- " vira lista, "> " vira citação, **negrito**
-function formata(txt) {
-  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
-  // Blocos de código (```python ... ```) saem antes, porque podem ter linhas em branco
-  const codigos = [];
-  txt = String(txt).replace(/\r\n?/g, "\n").replace(/```(\w*)\n([\s\S]*?)\n```/g, (_, lang, code) => `\n\n[codigo-${codigos.push({ lang, code }) - 1}]\n\n`);
-  return txt.split(/\n\s*\n/).map(b => {
-    b = b.trim();
-    if (!b) return "";
-    const c = b.match(/^\[codigo-(\d+)\]$/);
-    if (c) {
-      const { lang, code } = codigos[+c[1]];
-      return `<div class="codigo"><div class="ch"><span class="mono">${esc(lang || "código")}</span><button type="button" class="copiar">Copiar</button></div><pre><code>${esc(code)}</code></pre></div>`;
-    }
-    if (b === "[dashboard]") return `<div class="painel" id="painel"></div>`;
-    if (b.startsWith("## ")) return `<h3>${inline(b.slice(3))}</h3>`;
-    if (b.startsWith("> ")) return `<blockquote>${inline(b.replace(/^> ?/gm, ""))}</blockquote>`;
-    if (/^- /.test(b)) return `<ul>${b.split(/\n/).map(l => `<li>${inline(l.replace(/^- /, ""))}</li>`).join("")}</ul>`;
-    return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`;
-  }).join("");
-}
+// Números das análises ({{juro.real}}...) no modo sem servidor: lê o mesmo arquivo do painel
+let camposJuro = null;
+const juro = () => camposJuro || (camposJuro = fetch("/dados/juros_inflacao.json", { cache: "no-cache" }).then(r => r.json()).then(BlogTexto.campos).catch(() => ({})));
+const preenche = async p => { const c = await juro(); return { ...p, titulo: BlogTexto.preenche(p.titulo, c), resumo: BlogTexto.preenche(p.resumo, c), corpo: p.corpo == null ? p.corpo : BlogTexto.preenche(p.corpo, c) }; };
 
 // ---------- Painéis das análises ----------
-const num = (v, casas = 1) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const mesTxt = m => { const [a, n] = m.split("-"); return MESES[+n - 1] + "/" + a; };
-
 const PAINEIS = {
   // Juro real no Brasil: dados/juros_inflacao.json, gerado por analises/juros_inflacao.py (GitHub Actions, todo mês)
   "juro-real": async el => {
-    el.innerHTML = `<p class="vazio">Carregando os dados…</p>`;
+    el.innerHTML = `<div class="painel-esq" aria-hidden="true"><i></i><i></i><i></i></div><p class="sr-only" role="status">Carregando os dados…</p>`;
     let d;
     try { d = await (await fetch("/dados/juros_inflacao.json", { cache: "no-cache" })).json(); }
     catch (e) { el.innerHTML = `<p class="vazio">Não consegui carregar os dados agora.</p>`; return; }
@@ -382,7 +438,7 @@ const PAINEIS = {
     const SERIES = [
       { k: "selic", nome: "Selic", cor: "#000", w: 2 },
       { k: "ipca", nome: "IPCA", cor: "#4686ac", w: 2 },
-      { k: "juro_real", nome: "Juro real", cor: "#ff3b1f", w: 3 },
+      { k: "juro_real", nome: "Juro real", cor: "#ff5a1f", w: 3 },
     ];
     el.innerHTML = `
       <div class="ph"><div><h4>Selic, IPCA e juro real</h4><small class="mono">Acumulado em 12 meses · dados até ${esc(ult)} · atualiza sozinho todo mês</small></div>
@@ -461,89 +517,70 @@ function slugAtual() {
   const q = new URLSearchParams(location.search).get("p");
   if (q) return q;
   const m = location.pathname.match(/\/(?:blog|analises)\/([^/]+)\/?$/);
-  return m && m[1] !== "index.html" ? decodeURIComponent(m[1]) : null;
+  return m && m[1] !== "index.html" && m[1] !== "modelo.html" ? decodeURIComponent(m[1]) : null;
+}
+
+function topo({ crumb, titulo, sub, meta, aba }) {
+  document.title = aba;
+  $("crumb").innerHTML = crumb;
+  $("titulo").innerHTML = titulo;
+  $("sub").hidden = !sub; if (sub) $("sub").textContent = sub;
+  $("meta").hidden = !meta; if (meta) $("meta").innerHTML = meta;
 }
 
 async function analises() {
-  document.title = "Análises · Adriano Arruda";
-  $("crumb").textContent = "Análises";
-  $("titulo").innerHTML = "Pergunte<br><span class=\"dim\">aos dados</span>";
-  $("sub").textContent = "Painéis interativos com dados públicos, feitos em Python. Cada número tem o código que o gerou.";
-  const { posts = [] } = await (await fetch(API + "?tema=" + encodeURIComponent(TEMA_AN))).json();
-  $("conteudo").innerHTML = posts.length ? `<div class="an-grid">${posts.map(p => `
-    <a class="an-card" href="${urlDe(p)}">
-      <span class="an-tag mono">Painel interativo</span>
-      <h2 class="cond">${esc(p.titulo)}</h2>
-      ${p.resumo ? `<p>${esc(p.resumo)}</p>` : ""}
-      <div class="an-meta mono">${p.fonte ? `<span>Dados: ${esc(p.fonte)}</span>` : ""}<span>Publicada em ${esc(p.publicado)}</span></div>
-      <span class="an-abrir">Abrir o painel →</span>
-    </a>`).join("")}</div>` : `<p class="vazio">As primeiras análises estão chegando.</p>`;
+  if (!PRE) {
+    topo({ aba: "Análises · Adriano Arruda", crumb: "Análises", titulo: "Pergunte<br><span class=\"dim\">aos dados</span>", sub: "Painéis interativos com dados públicos, feitos em Python. Cada número tem o código que o gerou." });
+    const { posts = [] } = await (await fetch(API + "?tema=" + encodeURIComponent(TEMA_AN))).json();
+    $("conteudo").innerHTML = BlogTexto.vitrine(await Promise.all(posts.map(preenche)));
+  }
 }
 
 async function lista() {
-  if (new URLSearchParams(location.search).get("tema") === TEMA_AN) { location.replace("/analises/"); return; }
-  const r = await fetch(API);
-  const { posts: todos = [] } = await r.json();
-  const posts = todos.filter(p => p.tema !== TEMA_AN);
-  if (!posts.length) { $("conteudo").innerHTML = `<p class="vazio">Os primeiros posts estão chegando.</p>`; return; }
-  // Temas presentes, com "Análises" primeiro; ?tema= no link abre já filtrado
-  const temas = [...new Set(posts.map(p => p.tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  let ativo = new URLSearchParams(location.search).get("tema") || "";
-  if (!temas.includes(ativo)) ativo = "";
-  const desenha = () => {
-    const vis = posts.filter(p => !ativo || p.tema === ativo);
-    $("conteudo").innerHTML = (temas.length > 1 ? `<div class="temas" role="group" aria-label="Filtrar por tema">${["", ...temas].map(t =>
-        `<button type="button" data-tema="${esc(t)}" aria-pressed="${t === ativo}">${t ? esc(t) : "Todos"}</button>`).join("")}</div>` : "") +
-      `<div class="lista">${vis.map(p => `
-      <a class="item" href="${urlDe(p)}">
-        <span class="quando mono">${esc(p.publicado)}</span>
-        <div><h2 class="cond">${esc(p.titulo)}</h2>${p.resumo ? `<p>${esc(p.resumo)}</p>` : ""}</div>
-        <span class="tema mono">${esc(p.tema)}</span>
-      </a>`).join("")}</div>`;
-  };
-  desenha();
+  const q = new URLSearchParams(location.search).get("tema") || "";
+  if (q === TEMA_AN) { location.replace("/analises/"); return; }
+  let posts = PRE && PRE.posts, ativo = q;
+  if (!posts) {
+    topo({ aba: "Blog · Adriano Arruda", crumb: "Blog", titulo: "O que estou<br><span class=\"dim\">lendo</span>", sub: "Dados, design, desenvolvimento e IA: o que chamou a minha atenção e o que eu acho disso." });
+    const { posts: todos = [] } = await (await fetch(API)).json();
+    posts = await Promise.all(todos.filter(p => p.tema !== TEMA_AN).map(preenche));
+    $("conteudo").innerHTML = BlogTexto.listaBlog(posts, ativo);
+  }
+  // Filtro por tema: ?tema= no link abre já filtrado; tema sem post mostra o aviso (não cai calado em "Todos")
   $("conteudo").addEventListener("click", e => {
     const b = e.target.closest("[data-tema]");
     if (!b) return;
     ativo = b.dataset.tema;
     history.replaceState(null, "", ativo ? "?tema=" + encodeURIComponent(ativo) : location.pathname);
-    desenha();
+    document.title = ativo ? `${ativo} · Blog · Adriano Arruda` : "Blog · Adriano Arruda";
+    $("conteudo").innerHTML = BlogTexto.listaBlog(posts, ativo);
   });
 }
 
 async function post(slug) {
-  const r = await fetch(API + "?slug=" + encodeURIComponent(slug));
-  if (!r.ok) {
-    $("titulo").innerHTML = "Post não<br><span class=\"dim\">encontrado</span>";
-    $("sub").textContent = "Ele pode ter saído do ar.";
-    $("conteudo").innerHTML = `<a class="todos" href="/blog/">Ver todos os posts →</a>`;
-    return;
+  let info = PRE && PRE.post;
+  if (!info) {
+    const r = await fetch(API + "?slug=" + encodeURIComponent(slug));
+    if (!r.ok) {
+      topo({ aba: "Post não encontrado · Adriano Arruda", crumb: MODO === "analises" ? `<a href="/analises/">Análises</a>` : `<a href="/blog/">Blog</a>`, titulo: "Post não<br><span class=\"dim\">encontrado</span>", sub: "Ele pode ter saído do ar." });
+      $("conteudo").innerHTML = MODO === "analises" ? `<a class="todos" href="/analises/">Ver todas as análises →</a>` : `<a class="todos" href="/blog/">Ver todos os posts →</a>`;
+      return;
+    }
+    const p = await preenche((await r.json()).post);
+    if ((p.tema === TEMA_AN) !== (MODO === "analises")) { location.replace(urlDe(p) + location.hash); return; }
+    topo({ aba: p.titulo + " · Adriano Arruda", crumb: MODO === "analises" ? `<a href="/analises/">Análises</a>` : `<a href="/blog/">Blog</a>`,
+      titulo: esc(p.titulo), meta: `<span>${esc(p.publicado)}</span>${p.tema ? `<span class="tema">${esc(p.tema)}</span>` : ""}` });
+    document.querySelector('meta[name="description"]').setAttribute("content", p.resumo || p.titulo);
+    $("titulo").style.fontSize = "clamp(44px, 7vw, 88px)";
+    $("conteudo").innerHTML = BlogTexto.artigo(p, MODO);
+    info = p;
   }
-  const { post: p } = await r.json();
-  if ((p.tema === TEMA_AN) !== (MODO === "analises")) { location.replace(urlDe(p) + location.hash); return; }
-  document.title = p.titulo + " · Adriano Arruda";
-  document.querySelector('meta[name="description"]').setAttribute("content", p.resumo || p.titulo);
-  $("crumb").innerHTML = MODO === "analises" ? `<a href="/analises/">Análises</a>` : `<a href="/blog/">Blog</a>`;
-  $("titulo").textContent = p.titulo;
-  $("titulo").style.fontSize = "clamp(44px, 7vw, 88px)";
-  $("sub").hidden = true;
-  $("meta").hidden = false;
-  $("meta").innerHTML = `<span>${esc(p.publicado)}</span>${p.tema ? `<span class="tema">${esc(p.tema)}</span>` : ""}`;
-  $("conteudo").innerHTML = `<article class="post">
-      ${p.resumo ? `<p class="lead">${esc(p.resumo)}</p>` : ""}
-      ${formata(p.corpo)}
-      ${/^https?:\/\/(www\.)?adrianoarruda\.com\//.test(p.fonte_url || "")
-        // Post autoral que aponta para algo do próprio site: é um exemplo, não uma fonte
-        ? `<a class="fonte pratica" href="${esc(p.fonte_url.replace(/^https?:\/\/(www\.)?adrianoarruda\.com/, ""))}"><span class="mono">Veja na prática</span><b>${esc(p.fonte || "Abrir")} →</b></a>`
-        : `<div class="fonte"><span class="mono">Fonte original${p.fonte ? " · " + esc(p.fonte) : ""}</span><a href="${esc(p.fonte_url)}" target="_blank" rel="noopener noreferrer">${esc(p.fonte_url)}</a></div>`}
-      ${MODO === "analises" ? `<a class="todos" href="/analises/">Ver todas as análises →</a>` : `<a class="todos" href="/blog/">Ver todos os posts →</a>`}
-    </article>`;
   // Análise com painel interativo: entra no lugar de [dashboard] no texto, ou logo depois da linha fina
-  if (p.dashboard && PAINEIS[p.dashboard]) {
+  if (info.dashboard && PAINEIS[info.dashboard]) {
     if (!$("painel")) document.querySelector("article.post .lead, article.post > :first-child").insertAdjacentHTML("afterend", `<div class="painel" id="painel"></div>`);
-    PAINEIS[p.dashboard]($("painel"));
+    PAINEIS[info.dashboard]($("painel"));
   }
-  comentarios(p.slug);
+  comentarios(info.slug);
 }
 
 // Comentários: abertos e sem aprovação. Com a sessão pessoal da Área privada, o Adriano comenta como autor e pode apagar.
@@ -606,7 +643,8 @@ document.addEventListener("click", async e => {
 });
 
 const s = slugAtual();
-(s ? post(s) : MODO === "analises" ? analises() : lista()).catch(() => { $("conteudo").innerHTML = `<p class="vazio">Não consegui carregar os posts agora.</p>`; });
+if (PRE && PRE.tipo === "nada") { /* post não encontrado: o servidor já montou o aviso */ }
+else (s ? post(s) : MODO === "analises" ? analises() : lista()).catch(() => { $("conteudo").innerHTML = `<p class="vazio">Não consegui carregar os posts agora.</p>`; });
 </script>
 </body>
 </html>

@@ -11,6 +11,19 @@
 <meta name="theme-color" content="#000000">
 <title>Adriano Arruda · dados, design e IA</title>
 <meta name="description" content="Adriano Arruda: dados, design, desenvolvimento e IA. Trajetória, como trabalho e análises públicas em Python.">
+<meta property="og:site_name" content="Adriano Arruda">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adriano Arruda · design, código e dados num lugar só">
+<meta property="og:description" content="Adriano Arruda: dados, design, desenvolvimento e IA. Trajetória, como trabalho e análises públicas em Python.">
+<meta property="og:url" content="https://www.adrianoarruda.com/">
+<meta property="og:image" content="https://www.adrianoarruda.com/og/padrao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adriano Arruda · design, código e dados num lugar só">
+<meta name="twitter:description" content="Adriano Arruda: dados, design, desenvolvimento e IA. Trajetória, como trabalho e análises públicas em Python.">
+<meta name="twitter:image" content="https://www.adrianoarruda.com/og/padrao.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,8 +315,8 @@
   .blogs .post { background: #f3f3f3; border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; text-decoration: none; color: #000; transition: background-color .2s; min-height: 240px; }
   .blogs .post:hover { background: #ececec; }
   .blogs .post:hover h3 { color: var(--yellow); }
-  .blogs .post .m { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; color: #8a8a8a; }
-  .blogs .post .m .tema { color: var(--blue); }
+  .blogs .post .m { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; color: #6b6b6b; }
+  .blogs .post .m .tema { color: #3b7499; }
   .blogs .post h3 { margin: 0; font-family: var(--cond); font-stretch: 68%; font-weight: 700; text-transform: uppercase; font-size: 32px; line-height: .95; letter-spacing: -.03em; transition: color .2s; }
   .blogs .post p { margin: 0; color: #5c5c5c; font-size: 15px; line-height: 1.45; }
   @media (max-width: 900px) { .blogs .grid { grid-template-columns: 1fr; } .blogs .post { min-height: 0; } }
@@ -318,8 +331,8 @@
   :root {
     --ink: #000; --slate: #8a8a8a; --ash: #979797; --smoke: #b5b5b5;
     --mist: #e5e5e5; --card: #f3f3f3; --fog: #f3f3f3; --paper: #fff;
-    --peach: #ff3b1f; --sienna: #000; --body2: #000; --soft: #5c5c5c;
-    --yellow: #ff3b1f; --green: #ff3b1f; --mint: #ffdcd5; --blue: #4686ac; --line-d: rgba(255,255,255,.14);
+    --peach: #ff5a1f; --sienna: #000; --body2: #000; --soft: #5c5c5c;
+    --yellow: #ff5a1f; --green: #ff5a1f; --mint: #ffdcd5; --blue: #4686ac; --line-d: rgba(255,255,255,.14);
     --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
     --mono: "Geist Mono", ui-monospace, Consolas, monospace;
     --cond: "Archivo", "Arial Narrow", sans-serif;
@@ -347,7 +360,7 @@
   .btn.dark { background: #000; color: #fff; border-radius: 12px; }
   .btn.dark:hover { background: #222; }
   .btn.yellow, nav.top .btn.dark { background: var(--yellow); color: #000; border-radius: 9999px; }
-  .btn.yellow:hover, nav.top .btn.dark:hover { background: #e5301a; }
+  .btn.yellow:hover, nav.top .btn.dark:hover { background: #e84d14; }
   .btn.soft { background: #f3f3f3; border-radius: 12px; }
   .on-dark .btn.soft { background: #1a1a1a; }
 
@@ -363,8 +376,8 @@
   nav.top .btn.dark { height: 40px; border-radius: 12px; font-size: 14px; padding-inline: 18px; }
 
   /* Hero preto */
-  .hero { background: #000; }
-  .hero-bg { background: #000; }
+  .hero { background: #1e2023; }
+  .hero-bg { background: #1e2023; }
   .hero-bg::before { display: none; }
   .hero-bg::after { opacity: .12; mix-blend-mode: screen; }
   .hero-bg .fade { display: none; }
@@ -434,7 +447,7 @@
   .photo { border-radius: 32px; }
 
   /* Seção preta: item ativo em verde neon */
-  .night { background: #000; }
+  .night { background: #1e2023; }
   .night .head h2 { color: #fff; }
   .night .head p { color: #cdcdcd; font-weight: 500; }
   .night .tabs button { border-color: #1f1f1f; }
@@ -442,7 +455,7 @@
   .night .tabs button[aria-selected="true"] b { color: var(--green); }
   .night .tabs button i { background: var(--green); }
   .diagram { background: #0b0b0b; border-radius: 16px; box-shadow: inset 0 0 0 .8px var(--line-d); }
-  .diagram::after { background: radial-gradient(closest-side, rgba(255,59,31,.16), transparent); }
+  .diagram::after { background: radial-gradient(closest-side, rgba(255,90,31,.16), transparent); }
   .pulse-dot { fill: var(--green); filter: drop-shadow(0 0 4px var(--green)); }
   .src span, .outs span { font-size: 11px; }
   .core, .outs { background: #050505; box-shadow: inset 0 0 0 .8px rgba(255,255,255,.28); border-radius: 12px; }
@@ -466,13 +479,13 @@
   .cta { background: #fff; }
   .cta p { color: #5c5c5c; font-weight: 500; }
   .ctas-contact .btn.dark { background: var(--yellow); color: #000; border-radius: 9999px; }
-  footer { background: #000; color: #fff; }
+  footer { background: #1e2023; color: #fff; }
   footer .brand, footer .cols > span { color: #fff; }
   footer h6 { color: #fff; font-size: 12px; font-weight: 400; }
   footer li a { color: #979797; font-weight: 500; }
   footer li a:hover { color: var(--yellow); }
   footer .bottom { border-top-color: #1f1f1f; color: #979797; font-size: 12px; }
-  .credit { background: #000; color: #555; font-family: var(--mono); text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+  .credit { background: #1e2023; color: #555; font-family: var(--mono); text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
 
   @media (max-width: 900px) {
     .display { font-size: 60px; } .h-lg { font-size: 52px; } .h-md { font-size: 40px; }
@@ -538,17 +551,17 @@
   .pv-topo, .pv-pe, .pv-kpis span { font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #8a8a8a; }
   .pv-topo { display: flex; justify-content: space-between; align-items: center; }
   .pv-vivo { display: flex; align-items: center; gap: 7px; } .pv-vivo b { font-weight: 400; color: #bdbdbd; }
-  .pv-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #ff3b1f; box-shadow: 0 0 0 0 rgba(255,59,31,.6); animation: pv-pulso 2s infinite; }
-  @keyframes pv-pulso { 70% { box-shadow: 0 0 0 9px rgba(255,59,31,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,31,0); } }
+  .pv-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #ff5a1f; box-shadow: 0 0 0 0 rgba(255,90,31,.6); animation: pv-pulso 2s infinite; }
+  @keyframes pv-pulso { 70% { box-shadow: 0 0 0 9px rgba(255,90,31,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,31,0); } }
   .pv-num { margin-top: 22px; font-family: var(--cond); font-stretch: 68%; font-weight: 700; line-height: .85; letter-spacing: -.03em; }
-  .pv-num b { font-size: 128px; font-weight: 700; } .pv-num em { font-style: normal; font-size: 64px; color: #ff3b1f; margin-left: 4px; }
+  .pv-num b { font-size: 128px; font-weight: 700; } .pv-num em { font-style: normal; font-size: 64px; color: #ff5a1f; margin-left: 4px; }
   .pv-sub { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: #bdbdbd; max-width: 320px; }
   .pv-graf { width: 100%; height: 100%; min-height: 90px; margin-top: 14px; overflow: visible; }
   #pv-l { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); }
   #pv-a { opacity: 0; transition: opacity 1s ease .9s; }
   .painel-vivo.in #pv-l { transition: stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .2s; stroke-dashoffset: 0; }
   .painel-vivo.in #pv-a { opacity: 1; }
-  .pv-ponto { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ff3b1f; border: 2px solid #0b0b0b; opacity: 0; transform: scale(.4); transition: opacity .3s ease 1.9s, transform .4s cubic-bezier(.22,1,.36,1) 1.9s; }
+  .pv-ponto { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ff5a1f; border: 2px solid #0b0b0b; opacity: 0; transform: scale(.4); transition: opacity .3s ease 1.9s, transform .4s cubic-bezier(.22,1,.36,1) 1.9s; }
   .painel-vivo.in .pv-ponto { opacity: 1; transform: none; }
   .pv-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
   .pv-kpis div { display: grid; gap: 7px; } .pv-kpis b { font: 600 20px/1 var(--sans); letter-spacing: -.02em; }
@@ -565,13 +578,13 @@
   .uma .barra-1 { height: 72px; }
   .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
   .marca .brand { font-size: 24px; transition: color .3s; }
-  .marca-ic { width: 32px; height: 32px; border-radius: 9px; background: #ff3b1f; color: #000; display: grid; place-items: center; font: 800 18px/1 var(--sans); flex: none; }
+  .marca-ic { width: 32px; height: 32px; border-radius: 9px; background: #ff5a1f; color: #000; display: grid; place-items: center; font: 800 18px/1 var(--sans); flex: none; }
   .acoes-topo { display: flex; align-items: center; gap: 8px; }
   .ic-btn { width: 40px; height: 40px; border-radius: 12px; color: #444; display: grid; place-items: center; transition: background .2s, color .2s; }
   .ic-btn:hover { background: #f1f1f1; color: #000; }
   .ic-btn svg { width: 20px; height: 20px; }
-  .topo-app .btn.dark { display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; height: 40px; border-radius: 9999px; font-size: 14px; padding-inline: 18px; background: #ff3b1f; color: #000; }
-  .topo-app .btn.dark:hover { background: #e5301a; }
+  .topo-app .btn.dark { display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; height: 40px; border-radius: 9999px; font-size: 14px; padding-inline: 18px; background: #ff5a1f; color: #000; }
+  .topo-app .btn.dark:hover { background: #e84d14; }
 
   .barra-2 { height: 48px; display: flex; align-items: stretch; justify-content: space-between; gap: 12px; padding: 0 12px; }
   .uma .barra-2 { height: 100%; padding: 0; margin: 0 auto; }
@@ -581,12 +594,12 @@
   .nav-link { position: relative; border: 0; background: none; cursor: pointer; }
   .nav-link .ic, .periodo-nav .ic { width: 18px; height: 18px; color: #8a8a8a; transition: color .2s; }
   .nav-link .chev { width: 13px; height: 13px; margin-left: -2px; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-  .nav-link::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: #ff3b1f; transform: scaleX(0); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .nav-link::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: #ff5a1f; transform: scaleX(0); transition: transform .3s cubic-bezier(.22,1,.36,1); }
   .nav-link:hover, .menu-wrap:hover > .nav-link, .menu-wrap:focus-within > .nav-link, .periodo-nav:hover { color: #000; }
   .nav-link.ativo { color: #000; font-weight: 600; }
-  .nav-link.ativo .ic { color: #ff3b1f; }
+  .nav-link.ativo .ic { color: #ff5a1f; }
   .nav-link.ativo::after, .menu-wrap:hover > .nav-link::after { transform: scaleX(1); }
-  .nav-link:focus-visible, .ic-btn:focus-visible, .dd-item:focus-visible { outline: 2px solid #ff3b1f; outline-offset: -2px; border-radius: 8px; }
+  .nav-link:focus-visible, .ic-btn:focus-visible, .dd-item:focus-visible { outline: 2px solid #ff5a1f; outline-offset: -2px; border-radius: 8px; }
 
   /* Submenus abrem com o mouse ou com o foco do teclado, sem JavaScript */
   .menu-wrap { position: relative; }
@@ -604,12 +617,12 @@
   .topo-app.on-black .nav-link, .topo-app.on-black .periodo-nav { color: #979797; }
   .topo-app.on-black .nav-link .ic, .topo-app.on-black .periodo-nav .ic { color: #6f6f6f; }
   .topo-app.on-black .nav-link:hover, .topo-app.on-black .menu-wrap:hover > .nav-link, .topo-app.on-black .nav-link.ativo, .topo-app.on-black .periodo-nav:hover { color: #fff; }
-  .topo-app.on-black .nav-link.ativo .ic { color: #ff3b1f; }
+  .topo-app.on-black .nav-link.ativo .ic { color: #ff5a1f; }
   .topo-app.on-black .ic-btn { color: #bdbdbd; }
   .topo-app.on-black .ic-btn:hover { background: #1a1a1a; color: #fff; }
 
   /* Nas outras páginas (blog): barra preta presa no topo, sem trocar de cor */
-  .topo-app.fixo { position: sticky; top: 0; background: #000; }
+  .topo-app.fixo { position: sticky; top: 0; background: #1e2023; }
 
   /* A versão de duas barras é mais alta: o texto do topo desce o mesmo tanto */
   .duas ~ .hero .copy { inset: 140px 0 auto; }
@@ -635,7 +648,7 @@
     .topo-app.aberto .menu-movel { display: block; max-height: calc(100vh - 72px); overflow-y: auto; padding: 4px 16px 20px; border-top: 1px solid #efefef; background: #fff; }
     .mm-topo { display: grid; }
     .mm-topo a { font: 600 22px/1 var(--sans); color: #000; text-decoration: none; padding: 15px 0; border-bottom: 1px solid #efefef; }
-    .mm-topo a[aria-current="page"] { color: #ff3b1f; }
+    .mm-topo a[aria-current="page"] { color: #ff5a1f; }
     .mm-grupo { display: grid; padding-top: 16px; }
     .mm-grupo span { font: 500 11px/1 var(--mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: #8a8a8a; padding-bottom: 4px; }
     .mm-grupo a { font: 500 17px/1 var(--sans); color: #222; text-decoration: none; padding: 13px 0; border-bottom: 1px solid #f3f3f3; }
@@ -656,7 +669,7 @@
   .topo-app.fixo:not(.on-black) .marca .brand { color: #000; }
   body:has(> .topo-app.fixo) { padding-top: 100px; }
   .topo-app.fixo ~ header.hero { margin-top: -100px; padding-top: 156px; }
-  @media print { body:has(> .topo-app.fixo) { padding-top: 0; } }
+  @media print { body:has(> .topo-app.fixo) { padding-top: 0 !important; } } /* !important desde 10/12/2026: em A4 (largura < 900 px) a regra do celular vencia e o PDF ia para 2 páginas */
   @media (max-width: 900px) {
     .topo-app { top: 8px; width: calc(100% - 16px); border-radius: 16px; }
     .topo-app.fixo { top: 8px; }
@@ -665,6 +678,13 @@
     .topo-app.aberto { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: #e6e6e9; overflow: hidden; }
     .topo-app.aberto .menu-movel { max-height: calc(100vh - 96px); }
   }
+  /* 10/12/2026: submenu fechado à força (rolagem, clique fora, Esc) vence o :hover e o :focus-within */
+  .menu-wrap.fechado > .dropdown { opacity: 0 !important; visibility: hidden !important; transform: translateY(-6px) !important; transition: none !important; }
+  .menu-wrap.fechado .chev { transform: none !important; }
+  .menu-wrap.fechado > .nav-link:not(.ativo)::after { transform: scaleX(0); }
+  /* 10/12/2026: âncoras (#trajetoria, #como...) param abaixo do menu flutuante, sem cobrir o título */
+  section[id], .ancora { scroll-margin-top: 104px; }
+  @media (max-width: 900px) { section[id], .ancora { scroll-margin-top: 84px; } }
 </style>
 </head>
 <body>
@@ -704,7 +724,7 @@
   @media (max-width: 900px) { .trio.four-up .c, .trio.four-up .c.on { width: auto; height: 400px; } }
 </style>
 
-<header class="topo-app uma"><div class="barra-1"><a class="marca" href="#"><span class="marca-ic">A</span><span class="brand">Adriano Arruda</span></a><nav class="barra-2" aria-label="Navegação principal"><ul class="nav"><li><a class="nav-link ativo" href="#" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>Início</a></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Sobre<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="#areas">Áreas<small>Design, desenvolvimento, dados e IA</small></a></li><li><a class="dd-item" href="#trajetoria">Trajetória<small>21 anos, da Catho ao Bradesco</small></a></li><li><a class="dd-item" href="#como">Como trabalho<small>Do dado bruto à decisão</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M4 15l4-5 4 3 6-8"/></svg>Análises<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos<small>Itaú, Bradesco, Santander e BB em 10 anos</small></a></li><li><a class="dd-item" href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil<small>Selic × IPCA, atualizado todo mês</small></a></li><li><a class="dd-item" href="/analises/">Todas as análises<small>Painéis com dados públicos, feitos em Python</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Blog<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/blog/">Todos os posts</a></li><li><a class="dd-item" href="/blog/?tema=Dados">Dados</a></li><li><a class="dd-item" href="/blog/?tema=IA">IA</a></li><li><a class="dd-item" href="/blog/?tema=Design">Design</a></li><li><a class="dd-item" href="/blog/?tema=Desenvolvimento">Desenvolvimento</a></li></ul></li><li><a class="nav-link" href="/curriculo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0M9 18.5h6"/></svg>Currículo</a></li></ul></nav><div class="acoes-topo"><a class="ic-btn" href="https://github.com/adrianoarruda" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a><a class="btn dark" href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn</a><button class="ic-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="var t=this.closest('.topo-app'),a=t.classList.toggle('aberto');this.setAttribute('aria-expanded',a)"><svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><nav class="menu-movel" aria-label="Menu do celular" onclick="if(event.target.closest('a')){var t=this.closest('.topo-app');t.classList.remove('aberto');t.querySelector('.menu-btn').setAttribute('aria-expanded',false)}"><div class="mm-topo"><a href="#" aria-current="page">Início</a><a href="/blog/">Blog</a><a href="/curriculo/">Currículo</a></div><div class="mm-grupo"><span>Sobre</span><a href="#areas">Áreas</a><a href="#trajetoria">Trajetória</a><a href="#como">Como trabalho</a></div><div class="mm-grupo"><span>Análises</span><a href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos</a><a href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil</a><a href="/analises/">Todas as análises</a></div><div class="mm-grupo"><span>Contato</span><a href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/adrianoarruda" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header><script>/* Menu de vidro: escuro sobre fundo escuro, claro sobre fundo claro (06/11/2026) */
+<header class="topo-app uma"><div class="barra-1"><a class="marca" href="/"><span class="marca-ic">A</span><span class="brand">Adriano Arruda</span></a><nav class="barra-2" aria-label="Navegação principal"><ul class="nav"><li><a class="nav-link ativo" href="/" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>Início</a></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Sobre<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="#areas">Áreas<small>Design, desenvolvimento, dados e IA</small></a></li><li><a class="dd-item" href="#trajetoria">Trajetória<small>21 anos, da Catho ao Bradesco</small></a></li><li><a class="dd-item" href="#como">Como trabalho<small>Do dado bruto à decisão</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M4 15l4-5 4 3 6-8"/></svg>Análises<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos<small>Itaú, Bradesco, Santander e BB em 10 anos</small></a></li><li><a class="dd-item" href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil<small>Selic × IPCA, atualizado todo mês</small></a></li><li><a class="dd-item" href="/analises/">Todas as análises<small>Painéis com dados públicos, feitos em Python</small></a></li></ul></li><li class="menu-wrap"><button class="nav-link" type="button" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Blog<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dropdown"><li><a class="dd-item" href="/blog/">Todos os posts</a></li><li><a class="dd-item" href="/blog/?tema=Dados">Dados</a></li><li><a class="dd-item" href="/blog/?tema=Design">Design</a></li></ul></li><li><a class="nav-link" href="/curriculo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0M9 18.5h6"/></svg>Currículo</a></li></ul></nav><div class="acoes-topo"><a class="ic-btn" href="https://github.com/adrianoarruda" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a><a class="btn dark" href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn</a><button class="ic-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="var t=this.closest('.topo-app'),a=t.classList.toggle('aberto');this.setAttribute('aria-expanded',a)"><svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><nav class="menu-movel" aria-label="Menu do celular" onclick="if(event.target.closest('a')){var t=this.closest('.topo-app');t.classList.remove('aberto');t.querySelector('.menu-btn').setAttribute('aria-expanded',false)}"><div class="mm-topo"><a href="/" aria-current="page">Início</a><a href="/blog/">Blog</a><a href="/curriculo/">Currículo</a></div><div class="mm-grupo"><span>Sobre</span><a href="#areas">Áreas</a><a href="#trajetoria">Trajetória</a><a href="#como">Como trabalho</a></div><div class="mm-grupo"><span>Análises</span><a href="/analises/dez-anos-de-balanco-dos-quatro-maiores-bancos-em-numeros-5fpv">Balanços dos bancos</a><a href="/analises/juro-real-no-brasil-esta-no-maior-patamar-dos-ultimos-10-anos-ky0e">Juro real no Brasil</a><a href="/analises/">Todas as análises</a></div><div class="mm-grupo"><span>Contato</span><a href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/adrianoarruda" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header><script>/* Menu de vidro: escuro sobre fundo escuro, claro sobre fundo claro (06/11/2026) */
 (function () {
   var t = document.currentScript.previousElementSibling, pend = false;
   function escuro(el) {
@@ -723,10 +743,57 @@
   function pede() { if (!pend) { pend = true; requestAnimationFrame(atualiza); } }
   addEventListener("scroll", pede, { passive: true }); addEventListener("resize", pede);
   document.addEventListener("DOMContentLoaded", atualiza); addEventListener("load", atualiza);
+})();</script><script>/* Submenus fecham ao rolar, ao clicar fora e com Esc (10/12/2026) */
+(function () {
+  var t = document.querySelector(".topo-app"), aberto0 = null, y0 = scrollY, reFoco = false;
+  if (!t) return;
+  var wraps = [].slice.call(t.querySelectorAll(".menu-wrap"));
+  function fecha() {
+    wraps.forEach(function (w) { if (w.matches(":hover") || w.matches(":focus-within")) w.classList.add("fechado"); });
+    var a = document.activeElement;
+    if (a && t.contains(a) && a.closest(".menu-wrap")) a.blur();
+  }
+  function fechaCelular() {
+    if (!t.classList.contains("aberto")) return;
+    t.classList.remove("aberto");
+    var b = t.querySelector(".menu-btn"); if (b) b.setAttribute("aria-expanded", false);
+  }
+  wraps.forEach(function (w) {
+    var b = w.querySelector(".nav-link");
+    w.addEventListener("mouseenter", function () { if (!w.matches(":focus-within")) w.classList.remove("fechado"); });
+    w.addEventListener("mouseleave", function () { w.classList.remove("fechado"); });
+    b.addEventListener("pointerdown", function () { aberto0 = (w.matches(":focus-within") || w.matches(":hover")) && !w.classList.contains("fechado") ? w : null; });
+    b.addEventListener("click", function (e) {
+      if (aberto0 === w && e.pointerType !== "mouse") { w.classList.add("fechado"); b.blur(); }
+      else w.classList.remove("fechado");
+      aberto0 = null;
+    });
+  });
+  addEventListener("scroll", function () { if (Math.abs(scrollY - y0) > 8) { y0 = scrollY; fecha(); } }, { passive: true });
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target && e.target.closest ? e.target : null;
+    if (!el || !el.closest(".menu-wrap")) fecha();
+    if (!el || !t.contains(el)) fechaCelular();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var a = document.activeElement, w = a && t.contains(a) && a.closest(".menu-wrap");
+    fecha(); fechaCelular();
+    if (w) { w.classList.add("fechado"); reFoco = true; w.querySelector(".nav-link").focus({ preventScroll: true }); reFoco = false; }
+  });
+  t.addEventListener("focusin", function (e) {
+    var w = e.target.closest(".menu-wrap");
+    // foco que chega pelo teclado (Tab) reabre; o foco devolvido pelo Esc mantém fechado
+    wraps.forEach(function (x) { if (x !== w || !reFoco) x.classList.remove("fechado"); });
+  });
+  t.addEventListener("keydown", function (e) {
+    var w = e.target.closest && e.target.closest(".menu-wrap");
+    if (w && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) w.classList.remove("fechado");
+  });
 })();</script><script>/* Sublinhado do menu segue a seção (06/11/2026) */
 (function () {
   var t = document.querySelector(".topo-app"), pend = false;
-  var inicio = t.querySelector('.barra-2 a.nav-link[href="#"]');
+  var inicio = t.querySelector('.barra-2 a.nav-link[href="/"]');
   var grupoDe = function (href) { var a = t.querySelector('.barra-2 .dropdown a[href^="' + href + '"]'); return a && a.closest(".menu-wrap").querySelector(".nav-link"); };
   var sobre = grupoDe("#areas"), analises = grupoDe("/analises/"), blog = grupoDe("/blog/");
   var mapa = [["hero", inicio], ["areas", sobre], ["trajetoria", sobre], ["como", sobre], ["analises", analises], ["blog", blog]];
@@ -751,6 +818,7 @@
       <h1 class="display">Design, código<br><span class="dim">e dados num lugar só</span></h1>
       <p class="sub">Trabalho com dados. Antes, passei por design e desenvolvimento, e hoje uso IA no dia a dia. Junto tudo isso para construir painéis bonitos, confiáveis e que respondem perguntas: em vez de só olhar o gráfico, você pergunta aos dados.</p>
       <div class="ctas"><a class="btn dark yellow" href="#trajetoria">Ver trajetória <span class="arr"><i>→</i></span></a><a class="btn ghost" href="#analises">Ver análises <span class="arr"><i>→</i></span></a></div>
+      <a class="fale-topo" href="#contato">Quer conversar? <b>Mande uma mensagem</b> <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="dash" id="dash">
@@ -770,7 +838,7 @@
         <div class="slot" data-slot="region" style="height:190px"></div>
         <div class="tile" style="height:190px"><h5>Áreas ao longo do tempo</h5>
           <svg class="areas-chart" viewBox="0 0 220 120" width="100%" height="140" aria-hidden="true">
-            <g><rect x="6" y="22" width="200" height="16" rx="4" fill="#ff3b1f"/><text x="10" y="33" style="fill:#000">Design · 2006</text></g>
+            <g><rect x="6" y="22" width="200" height="16" rx="4" fill="#ff5a1f"/><text x="10" y="33" style="fill:#000">Design · 2006</text></g>
             <g><rect x="40" y="46" width="166" height="16" rx="4" fill="#e5e5e5"/><text x="44" y="57" style="fill:#444">Desenvolvimento · 2009</text></g>
             <g><rect x="120" y="70" width="86" height="16" rx="4" fill="#d6e6f0"/><text x="124" y="81" style="fill:#1f4f6e">Dados · 2018</text></g>
             <g><rect x="176" y="94" width="30" height="16" rx="4" fill="#17191c"/><text x="160" y="105" style="fill:#17191c">IA</text></g>
@@ -791,16 +859,16 @@
 <span class="c">// front-end</span>
 &lt;<span class="t">Grafico</span> dados={<span class="s">juroReal</span>} /&gt;</div></div></div>
     <div class="floaty" data-card="regs" style="right:-60px;top:360px;width:290px"><div class="tile pink bob" style="animation-delay:-3s">
-      <h5>Design</h5><div class="swatches"><i style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff3b1f"></i><i style="background:#4686ac"></i><i style="background:#e5e5e5"></i><i style="background:#8a8a8a"></i></div>
+      <h5>Design</h5><div class="swatches"><i style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff5a1f"></i><i style="background:#4686ac"></i><i style="background:#e5e5e5"></i><i style="background:#8a8a8a"></i></div>
       <div class="aa"><b>Aa</b><span>Aa</span></div></div></div>
     <div class="floaty" data-card="activation" style="left:110px;top:640px;width:294px"><div class="tile gray bob" style="animation-delay:-2s">
       <h5>Dados</h5><svg viewBox="0 0 260 70" width="100%" height="70" aria-hidden="true"><path d="M2 60 L40 52 L80 56 L120 34 L160 38 L200 18 L258 8" fill="none" stroke="#4686ac" stroke-width="1.6"/><circle cx="258" cy="8" r="3" fill="#4686ac"/><path d="M80 0V70M160 0V70" stroke="#ececef"/></svg>
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big" style="color:var(--ink);font-size:20px">9,5%</span><span class="up" style="color:var(--slate)">juro real · 12m</span></div></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big" style="color:var(--ink);font-size:20px" data-juro="real">9,2%</span><span class="up" style="color:var(--slate)">juro real · 12m</span></div></div></div>
     <div class="floaty" data-card="composer" style="left:calc(50% + 60px);top:740px"><div class="composer bob" style="animation-delay:-4s">
       <div class="ph" id="typing">Pergunte sobre a minha carreira...</div>
       <div class="bar"><span>IA ✦</span><span class="send">↑</span></div></div></div>
 
-    <div class="cursor" id="curL" style="left:60px;top:600px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2 20 10 11 12 8 21Z" fill="#17191c" stroke="#fff" stroke-width="1.5"/></svg><span class="who" style="background:#ff3b1f;color:#000">UX</span></div>
+    <div class="cursor" id="curL" style="left:60px;top:600px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2 20 10 11 12 8 21Z" fill="#17191c" stroke="#fff" stroke-width="1.5"/></svg><span class="who" style="background:#ff5a1f;color:#000">UX</span></div>
     <div class="cursor" id="curR" style="left:calc(50% + 183px);top:784px"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2 20 10 11 12 8 21Z" fill="#17191c" stroke="#fff" stroke-width="1.5"/></svg><span class="who" style="background:#4686ac;color:#fff">IA</span></div>
   </div>
 </section>
@@ -844,39 +912,41 @@
         <div class="pane" data-panes="traj">
           <div class="on"><div class="tl">
             <span class="when">maio de 2022 – hoje · Osasco</span><h4>Bradesco</h4>
-            <div class="role"><div class="rh"><b>Digital Analytics · BI · Insights</b><em>mai 2022 – hoje</em></div>
+            <div class="role"><div class="rh" data-cargo="bradesco-atendimento"><b>Digital Analytics | BI | Insights · Dados do Atendimento &amp; IA</b><em>nov 2025 – hoje</em></div>
             <p class="lead-in">Trabalho com os dados do atendimento de um dos maiores bancos do país: entender por onde o cliente passa, onde a experiência quebra e o que fazer antes que o problema vire reclamação.</p>
             <ul><li>Jornada do cliente entre os canais de atendimento (chat com IA generativa, voz e app), agrupada por perfil de comportamento.</li><li>Métricas de experiência por canal (NPS, CSAT e resolutividade) para mostrar onde cada jornada trava.</li><li>Mapas de jornada visuais e interativos, gerados a partir dos dados e exibidos dentro do Databricks.</li><li>IA aplicada ao atendimento: similaridade semântica para comparar diálogos, com Genie Code e agentes no dia a dia.</li><li>Painéis em que o time faz perguntas sobre os dados em linguagem natural, com Genie e agentes no Databricks.</li></ul></div>
+            <div class="role"><div class="rh" data-cargo="bradesco-app"><b>Digital Analytics | BI | Insights · Jornada do App Bradesco</b><em>mai 2022 – out 2025</em></div>
+            <ul><li>Dados da jornada do cliente no App Bradesco: como as pessoas usam o app, onde travam e o que melhora a experiência.</li></ul></div>
             <div class="chipsrow"><span>Databricks</span><span>SQL</span><span>Python</span><span>AI Functions</span><span>Genie Code</span><span>Jornada do cliente</span><span>NPS · CSAT</span></div></div></div>
           <div><div class="tl">
             <span class="when">maio de 2021 – abril de 2022 · cliente Santander</span><h4>MATH</h4>
-            <div class="role"><div class="rh"><b>Digital Analytics</b><em>mai 2021 – abr 2022</em></div>
+            <div class="role"><div class="rh" data-cargo="math"><b>Digital Analytics</b><em>mai 2021 – abr 2022</em></div>
             <div class="clientes"><span>Cliente atendido</span><b>Santander</b></div>
             <ul><li>Construção e gestão de pipelines de dados, bases e APIs para extrair, ingerir e transportar dados.</li><li>Ingestão, transformação e disponibilização dos dados de engajamento dos ambientes digitais e de mídia no Google Cloud, com BigQuery, Cloud Functions, Storage e Dataprep.</li><li>Dashboards no Data Studio sobre o BigQuery.</li><li>Python para automatizar e otimizar os processos de dados.</li></ul></div>
             <div class="chipsrow"><span>GCP</span><span>BigQuery</span><span>Cloud Functions</span><span>Dataprep</span><span>Python</span><span>Data Studio</span></div></div></div>
           <div><div class="tl">
             <span class="when">julho de 2018 – abril de 2021 · clientes O Boticário, Localiza e Diageo</span><h4>Jüssi</h4>
-            <div class="role"><div class="rh"><b>Especialista em CRO e Digital Analytics</b><em>jul 2018 – abr 2021</em></div>
+            <div class="role"><div class="rh" data-cargo="jussi"><b>Especialista em CRO e Digital Analytics</b><em>jul 2018 – abr 2021</em></div>
             <div class="clientes"><span>Clientes atendidos</span><b>O Boticário</b><b>Localiza</b><b>Diageo</b></div>
             <p class="lead-in">Garantir que as decisões de negócio dos clientes fossem guiadas por dados, levando insights para os times de marketing, desenvolvimento e UX.</p>
             <ul><li>Planejamento de data layer e eventos de web analytics.</li><li>Criação e manutenção do Solution Design Reference (SDR).</li><li>Estudo da jornada de compra: pontos de abandono e de interação dos usuários mais engajados.</li><li>Mapas de calor, de clique e de rolagem, e insights a partir de gravações de navegação.</li><li>Implementação de tags no Google Tag Manager e de testes A/B.</li></ul></div>
             <div class="chipsrow"><span>CRO</span><span>Testes A/B</span><span>GTM</span><span>Data layer</span><span>SDR</span><span>Mapas de calor</span></div></div></div>
           <div><div class="tl">
             <span class="when">Catho · 13 anos de casa · Barueri</span><h4>Catho</h4>
-            <div class="role"><div class="rh"><b>Coordenador de Growth Marketing</b><em>jan 2017 – jul 2018</em></div>
+            <div class="role"><div class="rh" data-cargo="catho-growth"><b>Coordenador de Growth Marketing</b><em>jan 2017 – jul 2018</em></div>
             <p class="lead-in">O time de growth não nasceu do dia para a noite. Começamos como uma agência interna que atendia demandas; com o tempo, rotinas e métodos evoluíram e passamos a propor. A maior conquista dessa virada foi o método de experimentos, que melhorou os canais de marketing, principalmente a aquisição, e também produto e atendimento.</p>
-            <ul><li>Coordenação de um time multidisciplinar: UX, front-end, back-end, SEO e conteúdo.</li></ul>
+            <ul><li>Coordenação de um time multidisciplinar: UX, front-end, back-end, SEO e conteúdo.</li><li><strong>Gerador de currículo:</strong> produto de aquisição que trouxe mais de 10 mil leads em 3 meses.</li></ul>
             <div class="chipsrow" style="margin-top:2px"><span>Projeto · Otimização de landing pages</span><span>Projeto · Gerador de currículo</span><span>Projeto · Push</span></div></div>
-            <div class="role"><div class="rh"><b>Coordenador da Agência Interna</b><em>set 2012 – dez 2016</em></div>
+            <div class="role"><div class="rh" data-cargo="catho-agencia"><b>Coordenador da Agência Interna</b><em>set 2012 – dez 2016</em></div>
             <ul><li>Coordenação dos projetos de marketing digital da empresa: B2C, B2B e institucional.</li><li>Negociação com os clientes internos, cronogramas e controle do fluxo de jobs.</li><li>Acompanhamento de campanhas on-line (CPM, CPC, CPA, retargeting) e de e-mail marketing.</li><li>Métricas e monitoramento de resultados, além de apoio na gestão do time de desenvolvimento.</li></ul></div>
             <div class="chipsrow"><span>Growth</span><span>Experimentos</span><span>Gestão de times</span><span>Mídia on-line</span><span>E-mail marketing</span></div></div></div>
           <div><div class="tl">
             <span class="when">Catho · agosto de 2005 – agosto de 2012</span><h4>Catho</h4>
-            <div class="role"><div class="rh"><b>Líder da Equipe de Desenvolvimento</b><em>out 2009 – ago 2012</em></div>
+            <div class="role"><div class="rh" data-cargo="catho-lider"><b>Líder da Equipe de Desenvolvimento</b><em>out 2009 – ago 2012</em></div>
             <ul><li>Coordenação dos projetos de front-end e, junto com o time de UX, dos projetos de web design.</li><li>Criação e manutenção da padronização do site.</li><li>Direcionamento e desenvolvimento das pessoas do time.</li></ul></div>
-            <div class="role"><div class="rh"><b>Web Designer, de júnior a especialista</b><em>nov 2006 – set 2009</em></div>
+            <div class="role"><div class="rh" data-cargo="catho-webdesigner"><b>Web Designer, de júnior a especialista</b><em>nov 2006 – set 2009</em></div>
             <ul><li>Usabilidade e experiência do usuário.</li><li>Layouts do site e de novos produtos, landing pages, banners e e-mails marketing, da criação ao disparo.</li><li>Logotipos de produtos, materiais de comunicação e manutenção do site.</li></ul></div>
-            <div class="role"><div class="rh"><b>Analista de Marketing Digital</b><em>ago 2005 – nov 2006</em></div>
+            <div class="role"><div class="rh" data-cargo="catho-analista"><b>Analista de Marketing Digital</b><em>ago 2005 – nov 2006</em></div>
             <ul><li>Planejamento e compra de mídia on-line (MSN, UOL, BOL, AOL, Yahoo! e iG) pelo adserver RealMedia.</li><li>Gestão do programa de afiliados, com suporte técnico aos parceiros.</li><li>Briefings de banners, landing pages e e-mails, métricas e relatórios diários.</li><li>Participação na implantação do Google Analytics e do RealMedia no site.</li></ul></div>
             <div class="chipsrow"><span>Web design</span><span>Front-end</span><span>UX</span><span>Liderança</span><span>Mídia on-line</span><span>Google Analytics</span></div></div></div>
           <div><div class="tl">
@@ -900,8 +970,8 @@
       <div class="logos"><span class="on">design</span><span>dev</span><span>dados</span><span>IA</span></div>
     </div>
     <div class="photo me painel-vivo reveal" id="pv" aria-label="Juro real no Brasil nos últimos 12 meses">
-      <div class="pv-topo"><span>Juro real · 12 meses</span><span class="pv-vivo"><i></i><b id="pv-mes">set/2026</b></span></div>
-      <div class="pv-num"><b id="pv-real">9,5</b><em>%</em></div>
+      <div class="pv-topo"><span>Juro real · 12 meses</span><span class="pv-vivo"><i></i><b id="pv-mes" data-juro="mes_curto">out/2026</b></span></div>
+      <div class="pv-num"><b id="pv-real" data-juro="real_num">9,2</b><em>%</em></div>
       <p class="pv-sub">ao ano, acima da inflação. Mais que o dobro da média de 10 anos.</p>
       <svg class="pv-graf" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="pv-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4686ac" stop-opacity=".45"/><stop offset="1" stop-color="#4686ac" stop-opacity="0"/></linearGradient></defs>
@@ -910,7 +980,7 @@
         <path id="pv-l" fill="none" stroke="#4686ac" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
       </svg>
       <div class="pv-ponto" id="pv-ponto"></div>
-      <div class="pv-kpis"><div><span>Selic</span><b id="pv-selic">14,5%</b></div><div><span>IPCA</span><b id="pv-ipca">4,6%</b></div><div><span>Média 10 anos</span><b id="pv-med">4,2%</b></div></div>
+      <div class="pv-kpis"><div><span>Selic</span><b id="pv-selic" data-juro="selic">14,2%</b></div><div><span>IPCA</span><b id="pv-ipca" data-juro="ipca">4,6%</b></div><div><span>Média 10 anos</span><b id="pv-med" data-juro="media">4,2%</b></div></div>
       <div class="pv-pe">Python · dados públicos do Banco Central</div>
     </div>
   </div>
@@ -1031,7 +1101,18 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
   <div class="wrap">
     <div class="reveal">
       <h2 class="h-lg">Vamos conversar?</h2>
-      <p>Aberto a conversas sobre dados, IA e produtos digitais. O jeito mais rápido de me achar é pelo LinkedIn.</p>
+      <p>Aberto a conversas sobre dados, IA e produtos digitais. Mande uma mensagem por aqui ou me chame no LinkedIn.</p>
+      <form class="contato-form" id="contato-form" autocomplete="on" novalidate>
+        <div class="cf-linha">
+          <label>Nome<input id="cf-nome" name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Como te respondo<input id="cf-contato" name="contato" autocomplete="email" maxlength="160" placeholder="E-mail, LinkedIn ou telefone" required></label>
+        </div>
+        <label>Mensagem<textarea id="cf-msg" name="mensagem" maxlength="3000" rows="4" required></textarea></label>
+        <div class="cf-escondido" aria-hidden="true"><label>Site <input id="cf-site" tabindex="-1" autocomplete="off"></label></div>
+        <div class="cf-acoes"><button class="btn dark yellow" type="submit" id="cf-enviar">Enviar mensagem <span class="arr"><i>→</i></span></button><span class="cf-msg" id="cf-status" role="status" aria-live="polite"></span></div>
+        <p class="cf-nota">A mensagem chega só para mim. Eu respondo pelo contato que você deixar.</p>
+      </form>
+      <p class="cf-ou">Ou, se preferir:</p>
       <div class="ctas-contact"><a class="btn dark" href="https://www.linkedin.com/in/adrianoarruda" target="_blank" rel="noopener">LinkedIn <span class="arr"><i>→</i></span></a><a class="btn ghost" href="https://github.com/adrianoarruda" target="_blank" rel="noopener">GitHub <span class="arr"><i>→</i></span></a></div>
     </div>
     <svg class="door reveal" viewBox="0 0 360 300" aria-hidden="true">
@@ -1225,6 +1306,8 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
   document.getElementById("pv-selic").textContent = br(r.selic_12m) + "%";
   document.getElementById("pv-ipca").textContent = br(r.ipca_12m) + "%";
   document.getElementById("pv-med").textContent = br(r.juro_real_medio_10a) + "%";
+  // Cartão "Dados" do topo: mesmo número do mini painel e do painel da análise (10/12/2026)
+  document.querySelectorAll("[data-juro]").forEach(e => { if (e.dataset.juro === "real") e.textContent = br(r.juro_real_12m) + "%"; });
   const ponto = () => { const g = el.querySelector(".pv-graf").getBoundingClientRect(), b = el.getBoundingClientRect(), p = document.getElementById("pv-ponto");
     p.style.left = (g.left - b.left + g.width) + "px"; p.style.top = (g.top - b.top + Y(vals[vals.length - 1]) / H * g.height) + "px"; };
   ponto(); addEventListener("resize", ponto);
@@ -1331,7 +1414,7 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
   .vs-post { justify-self: start; font-weight: 500; font-size: 17px; color: #000; text-decoration: underline; text-underline-offset: 4px; }
   .vs-post:hover { color: var(--yellow); }
   .vs-c { background: #f3f3f3; border-radius: 24px; padding: 30px 32px; display: grid; gap: 14px; align-content: start; }
-  .vs-c.html { background: #000; color: #fff; }
+  .vs-c.html { background: #1e2023; color: #fff; }
   .vs-tag { justify-self: start; font: 400 11px var(--mono, monospace); text-transform: uppercase; letter-spacing: .04em; border-radius: 9999px; padding: 4px 12px; background: rgba(0,0,0,.08); }
   .vs-c.html .vs-tag { background: var(--yellow); color: #000; }
   .vs-c b { font-family: var(--cond); font-stretch: 68%; font-weight: 700; text-transform: uppercase; font-size: 34px; line-height: .95; letter-spacing: -.02em; }
@@ -1366,5 +1449,80 @@ df[<span class="s">"real"</span>] = juro_real(df)</div></div></div><b>Código qu
   .blogs { padding-top: 72px; }
   @media (max-width: 900px) { .blogs { padding-top: 32px; } #analises.deep { padding-bottom: 16px; } }
 </style>
+<style id="ajustes-1012">
+  /* ---------- 10/12/2026: correções da análise externa ---------- */
+  /* Contraste AA: cinza de texto secundário de #8a8a8a (3,5:1) para #6b6b6b (5,3:1 no branco) */
+  :root { --slate: #6b6b6b; }
+  /* Contato perto do topo */
+  .copy .fale-topo { display: inline-flex; gap: 6px; align-items: baseline; margin-top: 18px; color: #cdcdcd; font-size: 16px; text-decoration: none; }
+  .copy .fale-topo b { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--yellow); }
+  .copy .fale-topo:hover b { color: var(--yellow); }
+  /* Formulário "Vamos conversar?" */
+  .contato-form { display: grid; gap: 12px; max-width: 560px; margin: 0 0 18px; }
+  .contato-form label { display: grid; gap: 6px; font: 500 14px var(--sans); color: #000; }
+  .contato-form input, .contato-form textarea { font: 16px var(--sans); color: #000; background: #f3f3f3; border: 1px solid transparent; border-radius: 12px; padding: 12px 14px; width: 100%; box-sizing: border-box; }
+  .contato-form input::placeholder, .contato-form textarea::placeholder { color: #6b6b6b; }
+  .contato-form textarea { resize: vertical; min-height: 110px; }
+  .contato-form input:focus, .contato-form textarea:focus { outline: none; border-color: #000; background: #fff; }
+  .contato-form [aria-invalid="true"] { border-color: #c4210b; }
+  .cf-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cf-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cf-acoes .btn:disabled { opacity: .6; cursor: wait; }
+  .cf-msg { font-size: 15px; color: #000; }
+  .cf-msg.erro { color: #b01e0a; }
+  .cf-nota { font-size: 13px !important; color: #5c5c5c !important; margin: 0 !important; max-width: none !important; }
+  .cf-ou { font-size: 15px !important; margin: 8px 0 10px !important; }
+  .cf-escondido { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 900px) { .cf-linha { grid-template-columns: 1fr; } }
+  /* Quatro áreas: o verso também abre com clique/toque e teclado (Enter), não só com o mouse;
+     durante o giro, o texto de um lado some antes de o outro aparecer (nada fica espelhado ou cortado no meio do giro) */
+  .trio.flip .c { cursor: pointer; }
+  .trio.flip .c.virado .giro { transform: rotateY(180deg); }
+  .trio.flip .face > * { transition: opacity .18s ease; }
+  .trio.flip .verso > * { opacity: 0; }
+  .trio.flip .c:hover .verso > *, .trio.flip .c.virado .verso > *, .trio.flip .c:focus-visible .verso > * { opacity: 1; transition-delay: .32s; }
+  .trio.flip .c:hover .frente > *, .trio.flip .c.virado .frente > *, .trio.flip .c:focus-visible .frente > * { opacity: 0; }
+  .trio.flip .gira { opacity: .7 !important; }
+  .trio.flip .c:hover .frente .gira, .trio.flip .c.virado .frente .gira { opacity: 0 !important; }
+  @media (prefers-reduced-motion: reduce) { .trio.flip .face > * { transition: none; } .trio.flip .c:hover .verso > *, .trio.flip .c.virado .verso > * { transition-delay: 0s; } }
+</style>
+<script>
+/* 10/12/2026: formulário de contato (grava em /api/contato; o Adriano lê na Área privada) */
+(() => {
+  const f = document.getElementById("contato-form"); if (!f) return;
+  const $ = id => document.getElementById(id), st = $("cf-status"), bt = $("cf-enviar");
+  const avisa = (t, erro) => { st.textContent = t; st.classList.toggle("erro", !!erro); };
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const campos = [["cf-nome", 2, "Escreva o seu nome."], ["cf-contato", 3, "Deixe um jeito de eu responder: e-mail, LinkedIn ou telefone."], ["cf-msg", 10, "Escreva a mensagem (pelo menos algumas palavras)."]];
+    for (const [id, min, txt] of campos) {
+      const el = $(id), ok = el.value.trim().length >= min;
+      el.setAttribute("aria-invalid", !ok);
+      if (!ok) { avisa(txt, true); el.focus(); return; }
+    }
+    bt.disabled = true; avisa("Enviando…");
+    try {
+      const r = await fetch("/api/contato", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ nome: $("cf-nome").value, contato: $("cf-contato").value, mensagem: $("cf-msg").value, site: $("cf-site").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.erro || "Não deu certo. Tente de novo ou me chame no LinkedIn.");
+      f.reset(); avisa("Mensagem enviada. Obrigado! Eu respondo pelo contato que você deixou.");
+    } catch (err) { avisa(err.message || "Não deu certo. Tente de novo ou me chame no LinkedIn.", true); }
+    finally { bt.disabled = false; }
+  });
+})();
+/* 10/12/2026: cartões das quatro áreas viram com clique, toque ou Enter (além do mouse) */
+(() => {
+  const trio = document.getElementById("trio"); if (!trio || !trio.classList.contains("flip")) return;
+  trio.querySelectorAll(".c").forEach(c => {
+    c.setAttribute("role", "button"); c.setAttribute("aria-pressed", "false");
+    const vira = () => { const v = c.classList.toggle("virado"); c.setAttribute("aria-pressed", v); };
+    c.addEventListener("click", e => { if (e.pointerType !== "mouse") vira(); });
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vira(); } });
+    c.addEventListener("mouseleave", () => { c.classList.remove("virado"); c.setAttribute("aria-pressed", "false"); });
+    const g = c.querySelector(".gira"); if (g) g.textContent = "passe o mouse ou clique ↻";
+  });
+})();
+</script>
 </body>
 </html>

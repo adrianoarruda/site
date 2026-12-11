@@ -73,7 +73,7 @@
 
   window.painelBancos = async (el, src = "/dados/bancos_balancos.json") => {
     if (!document.getElementById("pb-css")) document.head.insertAdjacentHTML("beforeend", `<style id="pb-css">${CSS}</style>`);
-    el.innerHTML = `<p class="vazio">Carregando os dados…</p>`;
+    el.innerHTML = `<div class="painel-esq" aria-hidden="true"><i></i><i></i><i></i></div><p class="sr-only" role="status">Carregando os dados…</p>`;
     let d;
     try { d = await (await fetch(src, { cache: "no-cache" })).json(); }
     catch (e) { el.innerHTML = `<p class="vazio">Não consegui carregar os dados agora.</p>`; return; }

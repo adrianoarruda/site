@@ -3,6 +3,16 @@
 // GET ?fontes=1 e POST (novos rascunhos): só a rotina, com o token NOTICIAS_TOKEN no cabeçalho x-token.
 // GET ?rascunhos=1 e PATCH (editar, publicar, descartar): só o Adriano, pela sessão da área privada (ver _sessao.js).
 import { sql, confere, perfilDe } from "./_sessao.js";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import "../blog/texto.js";
+
+// Campos {{juro.real}} etc. nos posts saem preenchidos na leitura pública (10/12/2026), com o mesmo
+// dados/juros_inflacao.json do painel. Rascunhos e edição continuam vendo o campo, para não gravar o número.
+const T = globalThis.BlogTexto;
+let CAMPOS = {};
+try { CAMPOS = T.campos(JSON.parse(readFileSync(join(process.cwd(), "dados", "juros_inflacao.json"), "utf8"))); } catch (e) {}
+const preenche = p => p && ({ ...p, titulo: T.preenche(p.titulo, CAMPOS), resumo: T.preenche(p.resumo, CAMPOS), ...(p.corpo != null ? { corpo: T.preenche(p.corpo, CAMPOS) } : {}) });
 
 const tokenOk = req => confere(process.env.NOTICIAS_TOKEN, req.headers["x-token"]);
 const limpa = (v, max) => String(v ?? "").trim().slice(0, max);
@@ -31,7 +41,7 @@ export default async function handler(req, res) {
       res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
       if (req.query.slug) {
         const [post] = await sql`select ${CAMPOS} from posts where slug = ${limpa(req.query.slug, 120)} and status = 'publicado'`;
-        return post ? res.status(200).json({ post }) : res.status(404).json({ erro: "Post não encontrado" });
+        return post ? res.status(200).json({ post: preenche(post) }) : res.status(404).json({ erro: "Post não encontrado" });
       }
       const limite = Math.min(50, Math.max(1, parseInt(req.query.limite, 10) || 50));
       // ?tema=Análises: só os posts daquela tag (a página principal mostra a última análise)
@@ -40,7 +50,7 @@ export default async function handler(req, res) {
           to_char(publicado_em at time zone 'America/Sao_Paulo', 'DD/MM/YYYY') as publicado
         from posts where status = 'publicado' and (${tema} = '' or tema = ${tema})
         order by publicado_em desc limit ${limite}`;
-      return res.status(200).json({ posts });
+      return res.status(200).json({ posts: posts.map(preenche) });
     }
 
     res.setHeader("Cache-Control", "no-store");

@@ -1,20 +1,28 @@
 {
   "rewrites": [
     {
+      "source": "/blog",
+      "destination": "/api/render?modo=blog"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/render?modo=blog"
+    },
+    {
       "source": "/blog/:slug",
-      "destination": "/blog/index.html"
+      "destination": "/api/render?modo=blog&slug=:slug"
     },
     {
       "source": "/analises",
-      "destination": "/blog/index.html"
+      "destination": "/api/render?modo=analises"
     },
     {
       "source": "/analises/",
-      "destination": "/blog/index.html"
+      "destination": "/api/render?modo=analises"
     },
     {
       "source": "/analises/:slug",
-      "destination": "/blog/index.html"
+      "destination": "/api/render?modo=analises&slug=:slug"
     },
     {
       "source": "/:nome(comandos|celulares|mesa|treino)",
@@ -57,5 +65,13 @@
       "destination": "https://www.adrianoarruda.com/$1",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/render.js": {
+      "includeFiles": "{blog/modelo.html,blog/texto.js,dados/juros_inflacao.json}"
+    },
+    "api/posts.js": {
+      "includeFiles": "{blog/texto.js,dados/juros_inflacao.json}"
+    }
+  }
 }

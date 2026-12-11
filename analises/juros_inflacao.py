@@ -2,7 +2,7 @@
 
 Busca as séries públicas do Banco Central (SGS), calcula o juro real
 (Selic acumulada em 12 meses descontada do IPCA em 12 meses) e grava um
-JSON em public/data/ que o site lê.
+JSON em dados/ que o site lê (e regrava os números escritos na página principal).
 
 Uso (dentro de site-pessoal/):
     analises\\.venv\\Scripts\\python analises\\juros_inflacao.py
@@ -81,6 +81,33 @@ def main() -> None:
     SAIDA.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"OK: {len(df)} meses gravados em {SAIDA}")
     print(json.dumps(resultado["resumo"], ensure_ascii=False, indent=2))
+    atualizar_pagina_principal(resultado)
+
+
+# Página principal (10/12/2026): os números do juro real escritos no HTML (cartão "Dados" do topo e mini painel)
+# são regravados aqui, com o mesmo arquivo de dados. O JavaScript da página também os troca ao abrir,
+# mas assim quem abre sem JavaScript (ou um robô de busca) vê o mesmo número e o mesmo mês do painel.
+PAGINA = Path(__file__).resolve().parent.parent / "index.html"
+MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
+
+
+def atualizar_pagina_principal(resultado: dict) -> None:
+    import re
+    r = resultado["resumo"]
+    br = lambda v: f"{v:.1f}".replace(".", ",")
+    ano, mes = resultado["ultimo_mes"].split("-")
+    valores = {
+        "real": br(r["juro_real_12m"]) + "%", "real_num": br(r["juro_real_12m"]),
+        "selic": br(r["selic_12m"]) + "%", "ipca": br(r["ipca_12m"]) + "%",
+        "media": br(r["juro_real_medio_10a"]) + "%", "mes_curto": f"{MESES[int(mes) - 1]}/{ano}",
+    }
+    if not PAGINA.exists():
+        return
+    html = PAGINA.read_text(encoding="utf-8")
+    novo = re.sub(r'(<[a-z][a-z0-9]*\b[^<>]*\bdata-juro="(\w+)"[^<>]*>)[^<]*', lambda m: m.group(1) + valores.get(m.group(2), m.group(0)[len(m.group(1)):]), html)
+    if novo != html:
+        PAGINA.write_text(novo, encoding="utf-8", newline="\n")
+        print("Página principal atualizada com os números de", valores["mes_curto"])
 
 
 if __name__ == "__main__":
