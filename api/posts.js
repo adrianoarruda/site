@@ -10,9 +10,9 @@ import "../blog/texto.js";
 // Campos {{juro.real}} etc. nos posts saem preenchidos na leitura pública (10/12/2026), com o mesmo
 // dados/juros_inflacao.json do painel. Rascunhos e edição continuam vendo o campo, para não gravar o número.
 const T = globalThis.BlogTexto;
-let CAMPOS = {};
-try { CAMPOS = T.campos(JSON.parse(readFileSync(join(process.cwd(), "dados", "juros_inflacao.json"), "utf8"))); } catch (e) {}
-const preenche = p => p && ({ ...p, titulo: T.preenche(p.titulo, CAMPOS), resumo: T.preenche(p.resumo, CAMPOS), ...(p.corpo != null ? { corpo: T.preenche(p.corpo, CAMPOS) } : {}) });
+let JURO = {};
+try { JURO = T.campos(JSON.parse(readFileSync(join(process.cwd(), "dados", "juros_inflacao.json"), "utf8"))); } catch (e) {}
+const preenche = p => p && ({ ...p, titulo: T.preenche(p.titulo, JURO), resumo: T.preenche(p.resumo, JURO), ...(p.corpo != null ? { corpo: T.preenche(p.corpo, JURO) } : {}) });
 
 const tokenOk = req => confere(process.env.NOTICIAS_TOKEN, req.headers["x-token"]);
 const limpa = (v, max) => String(v ?? "").trim().slice(0, max);
